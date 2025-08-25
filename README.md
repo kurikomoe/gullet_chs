@@ -6,7 +6,18 @@ Game: [Gullet](https://store.steampowered.com/app/3100790/GULLET/)
 
 ## Usage
 
-replace `gullet.pck` with the one in release
+replace `gullet.pck` with the one in [release](https://github.com/kurikomoe/gullet_chs/releases)
+
+
+
+## Screenshot 
+
+![](./docs/1.png)
+
+![](./docs/2.png)
+
+![](./docs/3.png)
+
 
 
 ## Tutorial & Tools
