@@ -1,4 +1,4 @@
-An attempt to localization godot game
+An attempt to localization godot game （尝试汉化 godot 游戏 Gullet）
 
 ## Target
 
@@ -51,4 +51,5 @@ res & tres: binary format and text format
 1. Use approach 1 to extract the project
 2. Open the project, locate the image, view in explore, use anything to edit it
 3. Pack the project, extract the image, then reimport it to orig pck
+
 
