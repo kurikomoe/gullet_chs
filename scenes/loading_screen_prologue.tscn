@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3 uid="uid://c6v41018djyqu"]
+
+[ext_resource type="PackedScene" uid="uid://by1dhcrfhl57d" path="res://scenes/loading_screen.tscn" id="1"]
+[ext_resource type="FontFile" uid="uid://dqnj2c5mqm86" path="res://fonts/8bitOperatorPlus-Regular.ttf" id="2"]
+
+[node name="LoadingScreenPrologue" instance=ExtResource("1")]
+minimum_time = 5.0
+
+[node name="Label" parent="CRT" index="0"]
+offset_left = -180.0
+offset_top = -78.845
+offset_right = 170.0
+offset_bottom = 22.155
+
+[node name="TextureProgressBar" parent="CRT" index="1"]
+offset_top = -241.0
+offset_bottom = -178.0
+
+[node name="Label2" type="Label" parent="CRT" index="2"]
+show_behind_parent = true
+z_index = -2
+z_as_relative = false
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.708
+anchor_right = 0.5
+anchor_bottom = 0.708
+offset_left = -176.0
+offset_top = -62.88
+offset_right = 174.0
+offset_bottom = 63.12
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 26
+text = "5050汉化组提示您：
+这款游戏很难。
+坚强你的神经，
+准备好坚持不懈。"
+horizontal_alignment = 1
+visible_characters_behavior = 1

@@ -1,0 +1,1533 @@
+[gd_scene load_steps=105 format=3 uid="uid://cgd36qenqdq0u"]
+
+[ext_resource type="PackedScene" uid="uid://dprpk3kukb7ah" path="res://scenes/save_manager.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/checkpoint_manager.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://ck64qvny8qwrp" path="res://scenes/checkpoint_volume.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://dhhbtbfqodgo1" path="res://GUI/pause_menu_layer.tscn" id="4"]
+[ext_resource type="Texture2D" uid="uid://d2oeaclrfcnc5" path="res://textures/2k_stars.jpg" id="5"]
+[ext_resource type="Script" path="res://GUI/gamma_adjust.gd" id="6"]
+[ext_resource type="PackedScene" uid="uid://k6g24p0ytmfe" path="res://scenes/screenshotter.tscn" id="7"]
+[ext_resource type="PackedScene" uid="uid://dsbatap8ynlcd" path="res://scenes/no_clip_cam.tscn" id="8"]
+[ext_resource type="Script" path="res://scripts/fading_distance_light.gd" id="9"]
+[ext_resource type="AudioStream" uid="uid://mgxnkq0hoaxd" path="res://audio/music/disturbing.mp3" id="10"]
+[ext_resource type="Script" path="res://scripts/music_player.gd" id="11"]
+[ext_resource type="Script" path="res://scripts/music_trigger.gd" id="12"]
+[ext_resource type="PackedScene" uid="uid://lbv75vy0cpgi" path="res://scenes/player.tscn" id="13"]
+[ext_resource type="Shader" path="res://shaders/radial_blur.gdshader" id="14"]
+[ext_resource type="Shader" path="res://shaders/chromatic_abberation.gdshader" id="15"]
+[ext_resource type="Animation" uid="uid://22kx1f3x80hj" path="res://resources/player_anim_saves/bend_wrists.res" id="16"]
+[ext_resource type="Animation" uid="uid://cibi3wsnmjkqy" path="res://resources/player_anim_saves/close_hand.res" id="17"]
+[ext_resource type="Animation" uid="uid://clxpmce22e85e" path="res://resources/player_anim_saves/default.res" id="18"]
+[ext_resource type="Animation" uid="uid://bx5u1b1mvp6pj" path="res://resources/player_anim_saves/drop.res" id="19"]
+[ext_resource type="Animation" uid="uid://cnv8ulcqxvhx6" path="res://resources/player_anim_saves/fall.res" id="20"]
+[ext_resource type="Animation" uid="uid://tyybebkuws62" path="res://resources/player_anim_saves/idle.res" id="21"]
+[ext_resource type="Animation" uid="uid://didh3aau6a241" path="res://resources/player_anim_saves/ouchie_land.res" id="22"]
+[ext_resource type="Animation" uid="uid://bytygjp0kew68" path="res://resources/piton_cast_save.res" id="23"]
+[ext_resource type="Animation" uid="uid://bwwrbuhrgbqhx" path="res://resources/player_anim_saves/rappel_air.res" id="24"]
+[ext_resource type="Animation" uid="uid://bu0d3mth3vcxr" path="res://resources/player_anim_saves/rappel_charged.res" id="25"]
+[ext_resource type="Animation" uid="uid://d17dsdq8vv1yx" path="res://resources/player_anim_saves/rappel_idle.res" id="26"]
+[ext_resource type="Animation" uid="uid://bnecpt6ymef20" path="res://resources/player_anim_saves/rappel_walk.res" id="27"]
+[ext_resource type="Animation" uid="uid://brdtd27yra3cs" path="res://resources/player_anim_saves/run.res" id="28"]
+[ext_resource type="Animation" uid="uid://bk4nexvspjqqr" path="res://resources/walk_save.res" id="29"]
+[ext_resource type="Texture2D" uid="uid://cqkk2ky27fpj" path="res://sprites/WhiteCircle.png" id="30"]
+[ext_resource type="PackedScene" uid="uid://dai2ihhadwp0t" path="res://scenes/shader_precompiler.tscn" id="31"]
+[ext_resource type="Texture2D" uid="uid://d0xdpwn7vvwgq" path="res://sprites/texture_06.png" id="32"]
+[ext_resource type="PackedScene" uid="uid://bs3rdj4p8n8i3" path="res://scenes/death_volume.tscn" id="33"]
+[ext_resource type="PackedScene" uid="uid://dkmrgqgml7ucd" path="res://scenes/apartment.tscn" id="34"]
+[ext_resource type="Material" uid="uid://dhpta3xmb35fu" path="res://resources/mat_lamp_off.tres" id="35"]
+[ext_resource type="AudioStream" uid="uid://brdlrnadtrjft" path="res://audio/sounds/Stone_Drag.mp3" id="36"]
+[ext_resource type="Script" path="res://scripts/ending_trigger.gd" id="37"]
+[ext_resource type="Theme" uid="uid://7tddkouifmax" path="res://GUI/main_theme.tres" id="38"]
+[ext_resource type="FontFile" uid="uid://djfe65mq86k3l" path="res://fonts/palab.ttf" id="39"]
+[ext_resource type="PackedScene" uid="uid://h6s6nxww520t" path="res://scenes/wife_clothes.tscn" id="40"]
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="41"]
+[ext_resource type="Texture2D" uid="uid://dh0jqhbhixhfw" path="res://sprites/interact.png" id="42"]
+[ext_resource type="Script" path="res://scripts/heaven_trigger.gd" id="43"]
+[ext_resource type="Script" path="res://scripts/heaven_piton.gd" id="44"]
+[ext_resource type="PackedScene" uid="uid://cixotffuhv4hm" path="res://scenes/piton.tscn" id="45"]
+[ext_resource type="Script" path="res://scripts/heaven_scene_trigger.gd" id="46"]
+[ext_resource type="Script" path="res://scripts/hell_scene_transition.gd" id="47"]
+[ext_resource type="PackedScene" uid="uid://y5204e6vn3id" path="res://scenes/completion_time_display.tscn" id="48"]
+[ext_resource type="PackedScene" uid="uid://mo7memc4tli8" path="res://scenes/tooth_decay_decals.tscn" id="49"]
+[ext_resource type="Texture2D" uid="uid://dsvr5dmq5eyie" path="res://textures/decal_splotch.png" id="50"]
+[ext_resource type="Texture2D" uid="uid://begac8dlbuag6" path="res://textures/decal_splotch_n.png" id="51"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kkay8"]
+resource_local_to_scene = true
+size = Vector3(2.8993, 1.53699, 2.95117)
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_4mx4k"]
+panorama = ExtResource("5")
+filter = false
+
+[sub_resource type="Sky" id="Sky_xyru0"]
+sky_material = SubResource("PanoramaSkyMaterial_4mx4k")
+
+[sub_resource type="Environment" id="Environment_n6t40"]
+background_mode = 2
+background_energy_multiplier = 0.5
+sky = SubResource("Sky_xyru0")
+ambient_light_source = 3
+reflected_light_source = 2
+tonemap_mode = 2
+ssao_enabled = true
+glow_enabled = true
+glow_intensity = 1.0
+glow_bloom = 0.3
+glow_blend_mode = 1
+fog_light_color = Color(0, 0, 0, 1)
+fog_sun_scatter = 1.0
+fog_aerial_perspective = 0.52
+fog_height = 11000.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.015
+adjustment_enabled = true
+adjustment_contrast = 2.0
+adjustment_saturation = 0.25
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_7wspv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1opf2"]
+size = Vector3(500, 500, 999.391)
+
+[sub_resource type="Animation" id="Animation_qikro"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:light_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_pcb5n"]
+resource_name = "fade_out"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:light_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0r14w"]
+_data = {
+"RESET": SubResource("Animation_qikro"),
+"fade_out": SubResource("Animation_pcb5n")
+}
+
+[sub_resource type="Curve" id="Curve_kcdrd"]
+_data = [Vector2(0, 0), 0.0, 1.0, 0, 1, Vector2(1, 1), 1.0, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_28muh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lvmqo"]
+resource_local_to_scene = true
+shader = ExtResource("14")
+shader_parameter/blur_center = Vector2(0.5, 0.5)
+shader_parameter/blur_power = 0.204
+shader_parameter/sampling_count = 6
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a5ntg"]
+resource_local_to_scene = true
+shader = ExtResource("15")
+shader_parameter/offset = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_007qm"]
+resource_local_to_scene = true
+shader = ExtResource("14")
+shader_parameter/blur_center = Vector2(0.5, 0.5)
+shader_parameter/blur_power = 0.1
+shader_parameter/sampling_count = 6
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_83ve1"]
+radius = 0.3
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4fyvo"]
+radius = 0.28
+height = 1.8
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_qlxsk"]
+viewport_path = NodePath("Player/fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster/PDA/SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_8asf6"]
+viewport_path = NodePath("Player/fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster/PDA/SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_6uebd"]
+viewport_path = NodePath("fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster/PDA/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_77nb5"]
+resource_local_to_scene = true
+albedo_color = Color(0, 0.360784, 0.00784314, 1)
+albedo_texture = SubResource("ViewportTexture_qlxsk")
+emission_enabled = true
+emission = Color(0.133333, 0.235294, 0, 1)
+emission_texture = SubResource("ViewportTexture_8asf6")
+clearcoat_enabled = true
+clearcoat_roughness = 1.0
+subsurf_scatter_texture = SubResource("ViewportTexture_6uebd")
+backlight = Color(0, 0.631373, 0, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_101hl"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_77nb5")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_jiiax"]
+viewport_path = NodePath("Player/fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster/BatteryCharger/SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_br5t6"]
+viewport_path = NodePath("Player/fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster/BatteryCharger/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_87wu2"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0.117647, 1)
+albedo_texture = SubResource("ViewportTexture_jiiax")
+emission_enabled = true
+emission = Color(0, 0.25098, 0.00784314, 1)
+emission_texture = SubResource("ViewportTexture_br5t6")
+clearcoat_enabled = true
+clearcoat_roughness = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_rt5y4"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_87wu2")
+
+[sub_resource type="Animation" id="Animation_17rwf"]
+resource_name = "piton_cast_001"
+length = 0.625
+tracks/0/type = "rotation_3d"
+tracks/0/imported = true
+tracks/0/enabled = true
+tracks/0/path = NodePath("Armature/Skeleton3D:upperarm.l")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.00458163, 0.0194247, -0.973087, 0.229574, 0.0333333, 1, 0.121038, -0.027211, -0.951531, 0.281421, 0.0666667, 1, 0.305533, -0.102246, -0.890251, 0.321945, 0.1, 1, 0.471242, -0.171031, -0.803465, 0.321128, 0.133333, 1, 0.584442, -0.21923, -0.725873, 0.288918, 0.166667, 1, 0.655278, -0.250237, -0.664127, 0.258702, 0.2, 1, 0.696244, -0.268297, -0.620995, 0.240055, 0.233333, 1, 0.721021, -0.279194, -0.591527, 0.228638, 0.266667, 1, 0.733573, -0.284678, -0.575782, 0.222045, 0.3, 1, 0.733939, -0.284816, -0.576434, 0.218945, 0.333333, 1, 0.718261, -0.277996, -0.598988, 0.219164, 0.366667, 1, 0.67122, -0.257671, -0.657342, 0.225769, 0.4, 1, 0.598627, -0.226633, -0.731733, 0.234202, 0.433333, 1, 0.501236, -0.185456, -0.809937, 0.241598, 0.5, 1, 0.259864, -0.0849936, -0.930264, 0.244656, 0.533333, 1, 0.152987, -0.0410718, -0.957651, 0.240444, 0.566667, 1, 0.0724435, -0.00816983, -0.969199, 0.235241, 0.6, 1, 0.0238425, 0.0116043, -0.972522, 0.231295, 0.625, 1, 0.00458163, 0.0194247, -0.973087, 0.229574)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = true
+tracks/1/enabled = true
+tracks/1/path = NodePath("Armature/Skeleton3D:lowerarm.l")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 1.3691e-07, 3.25222e-07, -0.0487349, 0.998812, 0.0333333, 1, 0.00975636, 0.0159303, -0.0485785, 0.998645, 0.0666667, 1, 0.0317888, 0.0519846, -0.0481706, 0.996979, 0.1, 1, 0.063646, 0.104242, -0.0474378, 0.991379, 0.133333, 1, 0.102624, 0.168366, -0.046304, 0.979274, 0.166667, 1, 0.14577, 0.239613, -0.0447322, 0.95882, 0.2, 1, 0.189054, 0.311658, -0.0428191, 0.930212, 0.233333, 1, 0.228494, 0.377964, -0.0407585, 0.896255, 0.266667, 1, 0.262444, 0.435937, -0.0387335, 0.85999, 0.3, 1, 0.289745, 0.483684, -0.0379495, 0.825019, 0.333333, 1, 0.309662, 0.519902, -0.0406113, 0.795086, 0.366667, 1, 0.317185, 0.534143, -0.0442025, 0.782388, 0.4, 1, 0.307432, 0.518098, -0.0457028, 0.796851, 0.433333, 1, 0.278503, 0.469346, -0.0470016, 0.836625, 0.466667, 1, 0.230438, 0.388344, -0.0485839, 0.890914, 0.5, 1, 0.167168, 0.281719, -0.0497463, 0.943512, 0.533333, 1, 0.101667, 0.171334, -0.0500085, 0.978677, 0.566667, 1, 0.0481745, 0.081186, -0.0495837, 0.994299, 0.6, 1, 0.0141, 0.0237621, -0.0490285, 0.998415, 0.625, 1, 1.3691e-07, 3.25222e-07, -0.0487349, 0.998812)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = true
+tracks/2/enabled = true
+tracks/2/path = NodePath("Armature/Skeleton3D:upperleg.l")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, -0.00196134, -0.00127779, -0.998918, 0.0464437)
+tracks/3/type = "scale_3d"
+tracks/3/imported = true
+tracks/3/enabled = true
+tracks/3/path = NodePath("Armature/Skeleton3D:upperleg.l")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 1.00005, 1, 1)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = true
+tracks/4/enabled = true
+tracks/4/path = NodePath("Armature/Skeleton3D:foot.l")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0.60373, -0.0152296, -0.0327242, 0.796372)
+tracks/5/type = "scale_3d"
+tracks/5/imported = true
+tracks/5/enabled = true
+tracks/5/path = NodePath("Armature/Skeleton3D:foot.l")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 1.00002, 1, 1)
+tracks/6/type = "rotation_3d"
+tracks/6/imported = true
+tracks/6/enabled = true
+tracks/6/path = NodePath("Armature/Skeleton3D:upperleg.r")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, -0.00196126, 0.00127779, 0.998918, 0.0464437)
+tracks/7/type = "scale_3d"
+tracks/7/imported = true
+tracks/7/enabled = true
+tracks/7/path = NodePath("Armature/Skeleton3D:upperleg.r")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(0, 1, 1.00005, 1, 1)
+tracks/8/type = "rotation_3d"
+tracks/8/imported = true
+tracks/8/enabled = true
+tracks/8/path = NodePath("Armature/Skeleton3D:foot.r")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, 0.60373, 0.0152296, 0.0327242, 0.796372)
+tracks/9/type = "scale_3d"
+tracks/9/imported = true
+tracks/9/enabled = true
+tracks/9/path = NodePath("Armature/Skeleton3D:foot.r")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, 1, 1.00002, 1, 1)
+tracks/10/type = "position_3d"
+tracks/10/imported = true
+tracks/10/enabled = true
+tracks/10/path = NodePath("Armature/Skeleton3D:iklegtarget.l")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = PackedFloat32Array(0, 1, 0.166646, 0.0879313, -0.0640202)
+tracks/11/type = "rotation_3d"
+tracks/11/imported = true
+tracks/11/enabled = true
+tracks/11/path = NodePath("Armature/Skeleton3D:iklegtarget.l")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = PackedFloat32Array(0, 1, -0.0253103, 0.706654, -0.706654, 0.0253103)
+tracks/12/type = "position_3d"
+tracks/12/imported = true
+tracks/12/enabled = true
+tracks/12/path = NodePath("Armature/Skeleton3D:iklegtarget.r")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = PackedFloat32Array(0, 1, -0.166646, 0.0879313, -0.0640202)
+tracks/13/type = "rotation_3d"
+tracks/13/imported = true
+tracks/13/enabled = true
+tracks/13/path = NodePath("Armature/Skeleton3D:iklegtarget.r")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = PackedFloat32Array(0, 1, -0.0253103, -0.706654, 0.706654, 0.0253103)
+tracks/14/type = "position_3d"
+tracks/14/imported = true
+tracks/14/enabled = true
+tracks/14/path = NodePath("Armature/Skeleton3D:body")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = PackedFloat32Array(0, 1, 0, 1.01581, 0)
+tracks/15/type = "rotation_3d"
+tracks/15/imported = true
+tracks/15/enabled = true
+tracks/15/path = NodePath("Armature/Skeleton3D:body")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = PackedFloat32Array(0, 1, -0.0199579, 0, 0, 0.999801)
+tracks/16/type = "rotation_3d"
+tracks/16/imported = true
+tracks/16/enabled = true
+tracks/16/path = NodePath("Armature/Skeleton3D:wrist.l")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = PackedFloat32Array(0, 1, 2.74636e-09, 3.4177e-07, -0.0113636, 0.999935)
+tracks/17/type = "rotation_3d"
+tracks/17/imported = true
+tracks/17/enabled = true
+tracks/17/path = NodePath("Armature/Skeleton3D:wrist.r")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = PackedFloat32Array(0, 1, 2.74636e-09, -3.4177e-07, 0.0113636, 0.999935)
+tracks/18/type = "rotation_3d"
+tracks/18/imported = true
+tracks/18/enabled = true
+tracks/18/path = NodePath("Armature/Skeleton3D:finger1.l")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = PackedFloat32Array(0, 1, -6.23108e-08, -3.76525e-08, -0.092256, 0.995735)
+tracks/19/type = "rotation_3d"
+tracks/19/imported = true
+tracks/19/enabled = true
+tracks/19/path = NodePath("Armature/Skeleton3D:finger2.l")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = PackedFloat32Array(0, 1, -1.30946e-07, -1.87803e-07, -0.10279, 0.994703)
+tracks/20/type = "rotation_3d"
+tracks/20/imported = true
+tracks/20/enabled = true
+tracks/20/path = NodePath("Armature/Skeleton3D:finger3.l")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = PackedFloat32Array(0, 1, -1.32753e-07, -7.13985e-09, -0.118952, 0.9929)
+tracks/21/type = "rotation_3d"
+tracks/21/imported = true
+tracks/21/enabled = true
+tracks/21/path = NodePath("Armature/Skeleton3D:finger1.r")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = PackedFloat32Array(0, 1, -6.23108e-08, 3.76525e-08, 0.092256, 0.995735)
+tracks/22/type = "rotation_3d"
+tracks/22/imported = true
+tracks/22/enabled = true
+tracks/22/path = NodePath("Armature/Skeleton3D:finger2.r")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = PackedFloat32Array(0, 1, -1.30946e-07, 1.87803e-07, 0.10279, 0.994703)
+tracks/23/type = "rotation_3d"
+tracks/23/imported = true
+tracks/23/enabled = true
+tracks/23/path = NodePath("Armature/Skeleton3D:finger3.r")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = PackedFloat32Array(0, 1, -1.32753e-07, 7.13985e-09, 0.118952, 0.9929)
+tracks/24/type = "rotation_3d"
+tracks/24/imported = true
+tracks/24/enabled = true
+tracks/24/path = NodePath("Armature/Skeleton3D:lowerleg.l")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = PackedFloat32Array(0, 1, -0.073022, 0.000247453, -0.0104583, 0.997275)
+tracks/25/type = "rotation_3d"
+tracks/25/imported = true
+tracks/25/enabled = true
+tracks/25/path = NodePath("Armature/Skeleton3D:lowerleg.r")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = PackedFloat32Array(0, 1, -0.073022, -0.000247453, 0.0104583, 0.997275)
+tracks/26/type = "rotation_3d"
+tracks/26/imported = true
+tracks/26/enabled = true
+tracks/26/path = NodePath("Armature/Skeleton3D:upperarm.r")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = PackedFloat32Array(0, 1, 0.00458163, -0.0194247, 0.973087, 0.229574)
+tracks/27/type = "rotation_3d"
+tracks/27/imported = true
+tracks/27/enabled = true
+tracks/27/path = NodePath("Armature/Skeleton3D:lowerarm.r")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = PackedFloat32Array(0, 1, 1.3691e-07, -3.25222e-07, 0.0487349, 0.998812)
+tracks/28/type = "rotation_3d"
+tracks/28/imported = true
+tracks/28/enabled = true
+tracks/28/path = NodePath("Armature/Skeleton3D:handtip.l")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = PackedFloat32Array(0, 1, -6.73295e-08, -3.86135e-08, -0.0441271, 0.999026)
+tracks/29/type = "rotation_3d"
+tracks/29/imported = true
+tracks/29/enabled = true
+tracks/29/path = NodePath("Armature/Skeleton3D:handtip.r")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = PackedFloat32Array(0, 1, -6.73295e-08, 3.86135e-08, 0.0441271, 0.999026)
+tracks/30/type = "rotation_3d"
+tracks/30/imported = true
+tracks/30/enabled = true
+tracks/30/path = NodePath("Armature/Skeleton3D:head")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = PackedFloat32Array(0, 1, 0.133285, 1.18146e-07, 1.58888e-08, 0.991078)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_aun0i"]
+_data = {
+"bend_wrists": ExtResource("16"),
+"close_hand": ExtResource("17"),
+"default": ExtResource("18"),
+"drop": ExtResource("19"),
+"fall": ExtResource("20"),
+"idle": ExtResource("21"),
+"ouchie_land": ExtResource("22"),
+"piton_cast": ExtResource("23"),
+"piton_cast_001": SubResource("Animation_17rwf"),
+"rappel_air": ExtResource("24"),
+"rappel_charged": ExtResource("25"),
+"rappel_idle": ExtResource("26"),
+"rappel_walk": ExtResource("27"),
+"run": ExtResource("28"),
+"walk": ExtResource("29")
+}
+
+[sub_resource type="Curve" id="Curve_5dwl7"]
+min_value = 0.2
+max_value = 1.2
+_data = [Vector2(0, 0.2), 0.0, 0.0, 0, 0, Vector2(0.511029, 1.2), 0.0, 0.0, 0, 0, Vector2(1, 0.2), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_kc65r"]
+curve = SubResource("Curve_5dwl7")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_81s07"]
+emission_shape = 3
+emission_box_extents = Vector3(25, 25, 25)
+gravity = Vector3(0, 0.05, 0)
+tangential_accel_min = -0.1
+tangential_accel_max = 0.1
+scale_min = 0.2
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_kc65r")
+turbulence_noise_speed = Vector3(19.21, 0, 0)
+collision_mode = 2
+collision_use_scale = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h62na"]
+transparency = 1
+albedo_color = Color(0.384314, 0.384314, 0.384314, 0.435294)
+albedo_texture = ExtResource("30")
+texture_filter = 0
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_c3f1q"]
+material = SubResource("StandardMaterial3D_h62na")
+size = Vector2(0.1, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p7mkv"]
+resource_local_to_scene = true
+albedo_color = Color(0.482353, 0.482353, 0.482353, 1)
+albedo_texture = ExtResource("32")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true
+uv1_world_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6rf4p"]
+size = Vector3(755.182, 527.565, 1284.3)
+
+[sub_resource type="Animation" id="Animation_ec2wr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/MarginContainer/VBoxContainer/Label:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/MarginContainer/VBoxContainer/Label:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Was it my fault?"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../manhole:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-3.73417, 0, 0.484924)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HellOmniLight3D:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../manhole/AudioStreamPlayer3D:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_q6pie"]
+resource_name = "begin_choice"
+length = 16.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/MarginContainer/VBoxContainer/Label:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2.5, 2.6, 3.5, 4.5, 6, 6.1, 7, 8, 9, 10.5, 10.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/MarginContainer/VBoxContainer/Label:text")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.5, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": ["Did I do this?", "What do I do now?", "Where do I go?"]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../manhole:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 12.5, 13.3, 15.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-3.73417, 0, 0.484924), Vector3(-3.73417, 0, 0.484924), Vector3(-3.73416, -0.0178974, 0.484924), Vector3(-3.73416, -0.0178974, -0.406726)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HellOmniLight3D:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 12.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../manhole/AudioStreamPlayer3D:playing")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 12.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hvhkc"]
+_data = {
+"RESET": SubResource("Animation_ec2wr"),
+"begin_choice": SubResource("Animation_q6pie")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ch3ds"]
+resource_local_to_scene = true
+size = Vector3(0.72959, 0.429102, 0.488233)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ustnb"]
+size = Vector3(10.6322, 2.90247, 3.41242)
+
+[sub_resource type="Animation" id="Animation_6gj3s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("OmniLight3D:omni_range")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_wq68l"]
+resource_name = "turn_on"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("OmniLight3D:omni_range")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 144.446]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_crwpn"]
+_data = {
+"RESET": SubResource("Animation_6gj3s"),
+"turn_on": SubResource("Animation_wq68l")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ulasp"]
+size = Vector3(120.646, 5, 72.4921)
+
+[sub_resource type="Animation" id="Animation_hmcqq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_uypvw"]
+resource_name = "fade_to_white"
+length = 5.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.5, 3.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_llfsq"]
+_data = {
+"RESET": SubResource("Animation_hmcqq"),
+"fade_to_white": SubResource("Animation_uypvw")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ik0v1"]
+
+[sub_resource type="Animation" id="Animation_63eju"]
+resource_name = "go_to_hell"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:master_volume_mod")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ja1v8"]
+_data = {
+"go_to_hell": SubResource("Animation_63eju")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_befsg"]
+shading_mode = 0
+specular_mode = 2
+disable_ambient_light = true
+albedo_color = Color(0, 0, 0, 1)
+disable_receive_shadows = true
+proximity_fade_distance = 3565.63
+
+[sub_resource type="QuadMesh" id="QuadMesh_ebic5"]
+material = SubResource("StandardMaterial3D_befsg")
+size = Vector2(200, 200)
+
+[sub_resource type="QuadMesh" id="QuadMesh_njifr"]
+material = SubResource("StandardMaterial3D_befsg")
+size = Vector2(200, 200)
+
+[sub_resource type="QuadMesh" id="QuadMesh_oui0f"]
+material = SubResource("StandardMaterial3D_befsg")
+size = Vector2(1, 97)
+
+[node name="Main" type="Node3D"]
+
+[node name="SaveManager" parent="." node_paths=PackedStringArray("player", "checkpoint_manager", "screenshotter") instance=ExtResource("1")]
+player = NodePath("../Player")
+checkpoint_manager = NodePath("CheckpointManager")
+level_index_ref = 2
+screenshotter = NodePath("../Screenshotter")
+
+[node name="CheckpointManager" type="Node3D" parent="SaveManager" node_paths=PackedStringArray("player")]
+script = ExtResource("2")
+player = NodePath("../../Player")
+
+[node name="CheckpointVolume" parent="SaveManager/CheckpointManager" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.57952, 0)
+
+[node name="CollisionShape3D" parent="SaveManager/CheckpointManager/CheckpointVolume" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0083673, 0.634096, 0)
+shape = SubResource("BoxShape3D_kkay8")
+
+[node name="RespawnMarker" parent="SaveManager/CheckpointManager/CheckpointVolume" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.103534, 0)
+
+[node name="CheckpointVolume2" parent="SaveManager/CheckpointManager" instance=ExtResource("3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.128556, -255.447)
+
+[node name="CollisionShape3D" parent="SaveManager/CheckpointManager/CheckpointVolume2" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0083673, 0.634096, 0)
+shape = SubResource("BoxShape3D_kkay8")
+
+[node name="RespawnMarker" parent="SaveManager/CheckpointManager/CheckpointVolume2" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.103534, 0)
+
+[node name="PauseMenuLayer" parent="." instance=ExtResource("4")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_n6t40")
+camera_attributes = SubResource("CameraAttributesPractical_7wspv")
+script = ExtResource("6")
+
+[node name="Screenshotter" parent="." instance=ExtResource("7")]
+
+[node name="MuffleEffectArea3D" type="Area3D" parent="."]
+collision_mask = 5
+priority = 2
+gravity_point_center = Vector3(0, 1, 0)
+gravity_direction = Vector3(0, 1, 0)
+linear_damp_space_override = 3
+linear_damp = 100.0
+audio_bus_override = true
+audio_bus_name = &"Muffle"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MuffleEffectArea3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -249.695)
+shape = SubResource("BoxShape3D_1opf2")
+
+[node name="NoClipCam" parent="." instance=ExtResource("8")]
+move_speed = 15.0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="NoClipCam"]
+visible = false
+omni_attenuation = 0.420448
+
+[node name="Darklight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.5, -0.612373, 0.612373, 0, 0.707107, 0.707107, -0.866025, -0.353553, 0.353553, 0, 3.17242, 0)
+visible = false
+light_negative = true
+directional_shadow_mode = 0
+sky_mode = 1
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 15, 0)
+visible = false
+light_color = Color(0, 0.666667, 1, 1)
+light_energy = 0.196
+directional_shadow_mode = 0
+sky_mode = 1
+
+[node name="FadingOmniLight3D" type="OmniLight3D" parent="." node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, -1, 8.74228e-08, 0, -8.74228e-08, -1, 0, 1.79999, -273.294)
+light_color = Color(1, 0.666667, 0, 1)
+omni_range = 306.314
+omni_attenuation = 0.00612956
+script = ExtResource("9")
+player = NodePath("../Player")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="FadingOmniLight3D"]
+libraries = {
+"": SubResource("AnimationLibrary_0r14w")
+}
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -1, 8.74228e-08, 0, -8.74228e-08, -1, 0, 1.79999, -273.69)
+visible = false
+light_color = Color(1, 0.666667, 0, 1)
+light_indirect_energy = 3.819
+light_specular = 0.0
+spot_range = 677.904
+spot_attenuation = 0.0001
+spot_angle = 10.8
+spot_angle_attenuation = 8.28211
+
+[node name="BrightSun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.320524, -0.906386, -0.275186, -0.512008, -0.410196, 0.75471, -0.796938, -0.101006, -0.595556, 0, 1745.11, 0)
+visible = false
+light_color = Color(1, 1, 0.941176, 1)
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+shadow_bias = 0.001
+editor_only = true
+
+[node name="BrightSun2" type="DirectionalLight3D" parent="BrightSun"]
+transform = Transform3D(-0.772088, -0.512008, -0.376468, -0.165301, -0.410196, 0.896892, -0.613642, 0.75471, 0.232072, 0, 0, 0)
+light_color = Color(1, 1, 0.941176, 1)
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+editor_only = true
+directional_shadow_max_distance = 1335.0
+
+[node name="BrightSun3" type="DirectionalLight3D" parent="BrightSun"]
+transform = Transform3D(0.342651, 0.537177, -0.770734, -0.903213, -0.0373292, -0.427566, -0.258449, 0.842643, 0.472394, 0, 0, 0)
+light_color = Color(1, 1, 0.941176, 1)
+light_energy = 0.349
+light_indirect_energy = 0.0
+light_volumetric_fog_energy = 0.0
+shadow_enabled = true
+editor_only = true
+directional_shadow_max_distance = 1335.0
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10")
+pitch_scale = 0.76
+bus = &"Music"
+script = ExtResource("11")
+Xfade_time = 1.0
+fade_curve = SubResource("Curve_kcdrd")
+
+[node name="Area3D" type="Area3D" parent="MusicPlayer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -274.284)
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("12")
+track = ExtResource("10")
+start_type = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MusicPlayer/Area3D"]
+shape = SubResource("BoxShape3D_28muh")
+
+[node name="Player" parent="." instance=ExtResource("13")]
+transform = Transform3D(0.999998, 0, 0, 0, 1, 0, 0, 0, 0.999998, 0, 1.44917, -256.016)
+
+[node name="BlurPanel" parent="Player/CanvasLayer" index="1"]
+material = SubResource("ShaderMaterial_lvmqo")
+
+[node name="ChromAbbPanel" parent="Player/CanvasLayer" index="2"]
+material = SubResource("ShaderMaterial_a5ntg")
+
+[node name="RadialBlurPanel" parent="Player/CanvasLayer" index="3"]
+material = SubResource("ShaderMaterial_007qm")
+
+[node name="CollisionShape3D" parent="Player" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.294803, -0.137543)
+shape = SubResource("SphereShape3D_83ve1")
+disabled = true
+
+[node name="CollisionShape3D2" parent="Player" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.902077, -0.144562)
+shape = SubResource("CapsuleShape3D_4fyvo")
+
+[node name="Skeleton3D" parent="Player/fps_low_poly_dude/Armature" index="0"]
+bones/0/rotation = Quaternion(-0.0266421, 0, 0, 0.999645)
+bones/2/rotation = Quaternion(-0.0102653, -0.0315976, 0.985064, -0.168951)
+bones/3/rotation = Quaternion(0.00334743, -0.002182, -0.0487345, 0.998804)
+bones/9/rotation = Quaternion(0.093192, 0.00112687, 0.994116, -0.0552069)
+bones/10/rotation = Quaternion(-0.0796515, 0.00024733, -0.0114079, 0.996758)
+bones/11/rotation = Quaternion(0.597572, 0.0624656, -0.0828714, 0.795071)
+bones/12/rotation = Quaternion(-0.0806989, 0.00294071, 0.995245, 0.0544598)
+bones/13/rotation = Quaternion(-0.0812815, -0.000247278, 0.0116413, 0.996623)
+bones/14/rotation = Quaternion(0.597929, -0.0520101, 0.0759871, 0.796242)
+bones/15/rotation = Quaternion(0.00464392, -0.0178756, 0.984175, 0.176234)
+bones/16/rotation = Quaternion(0.00171652, 0.000896711, 0.0487348, 0.99881)
+bones/22/position = Vector3(0.166646, 0.0883666, -0.0649322)
+bones/23/position = Vector3(-0.166646, 0.0890309, -0.0626902)
+
+[node name="LeftWrist" parent="Player/fps_low_poly_dude/Armature/Skeleton3D" index="5"]
+transform = Transform3D(-0.97593, 0.217963, -0.00729006, -0.217932, -0.975952, -0.00481349, -0.00816391, -0.00310889, 0.999962, 0.367234, 0.972668, -0.0409378)
+
+[node name="HipsBoneAttach" parent="Player/fps_low_poly_dude/Armature/Skeleton3D" index="6"]
+transform = Transform3D(1, 0, 0, 0, 0.99858, 0.0532653, 0, -0.0532653, 0.99858, 0, 1.01581, 0)
+
+[node name="ScreenMesh" parent="Player/fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster/PDA" index="0"]
+mesh = SubResource("QuadMesh_101hl")
+
+[node name="ScreenMesh" parent="Player/fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster/BatteryCharger" index="0"]
+mesh = SubResource("QuadMesh_rt5y4")
+
+[node name="WristRightAttach" parent="Player/fps_low_poly_dude/Armature/Skeleton3D" index="7"]
+transform = Transform3D(-0.972701, -0.232052, 0.00216379, 0.232047, -0.972493, 0.0202719, -0.00259986, 0.0202206, 0.999792, -0.37545, 0.975272, -0.0266366)
+
+[node name="AnimationTree" parent="Player/fps_low_poly_dude" index="2"]
+libraries = {
+"": SubResource("AnimationLibrary_aun0i")
+}
+
+[node name="먼지" type="GPUParticles3D" parent="Player"]
+transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 0, 1.80432, 0)
+amount = 250000
+lifetime = 5.0
+preprocess = 20.0
+draw_order = 3
+process_material = SubResource("ParticleProcessMaterial_81s07")
+draw_passes = 2
+draw_pass_1 = SubResource("QuadMesh_c3f1q")
+draw_pass_2 = null
+
+[node name="ShaderPrecompiler" parent="." instance=ExtResource("31")]
+transform = Transform3D(-0.999998, 0, 2.98022e-08, 0, 1, 0, -2.98022e-08, 0, -0.999998, 0, 0.689804, -246.945)
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.546987, 0)
+material_override = SubResource("StandardMaterial3D_p7mkv")
+transparency = 1.0
+use_collision = true
+collision_layer = 8
+collision_mask = 0
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.273411, 0, -36.1875)
+size = Vector3(5, 1, 73.3753)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.32181, 0.466768, -36.1875)
+size = Vector3(0.903198, 5, 73.3753)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -17.7315, 0.466768, -72.846)
+size = Vector3(0.903198, 5, 40.9954)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -22.7232, 0.466768, -108.07)
+size = Vector3(0.903198, 5, 31.0118)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -9.89719, 0.466768, -147.614)
+size = Vector3(0.903198, 5, 17.8256)
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2.82219, 0.466768, -138.052)
+size = Vector3(0.903198, 5, 11.1524)
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -18.3632, 0.466768, -132.037)
+size = Vector3(0.903198, 5, 31.5508)
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 2.53549, 0.466768, -205.877)
+size = Vector3(0.903198, 5, 136.63)
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -1.43158, 0.466768, -210.883)
+size = Vector3(0.903198, 5, 126.618)
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -7.92828, 0.466768, -122.954)
+size = Vector3(0.903198, 5, 30.3237)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -32.7855, 0.466768, -116.326)
+size = Vector3(0.903198, 5, 29.7414)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -25.0596, 0.466768, -65.275)
+size = Vector3(0.903198, 5, 46.2484)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -47.3104, 0.466768, -90.8844)
+size = Vector3(0.903198, 5, 51.5827)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -37.7438, 0.466768, -90.674)
+size = Vector3(0.903198, 5, 35.6868)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.33831, 0.466768, -32.6316)
+size = Vector3(0.903198, 5, 66.2636)
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.276088, 0.748596, -1.26085)
+size = Vector3(5.00347, 2.49719, 3.52166)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.8264, 0, -69.1167)
+size = Vector3(41.2684, 1, 7.51719)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.5763, -0.899414, -90.7384)
+size = Vector3(9.55985, 2.79883, 50.7603)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.8364, 0, -112.084)
+size = Vector3(30.7114, 1, 8.0829)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.1373, 0, -127.809)
+size = Vector3(10.3651, 1, 39.5327)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.41724, 0, -142.81)
+size = Vector3(19.8053, 1, 9.53049)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54648, 0, -205.935)
+size = Vector3(3.42311, 1, 135.78)
+
+[node name="DeathVolume" parent="." instance=ExtResource("33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -60.3477, 0)
+monitorable = false
+
+[node name="CollisionShape3D" parent="DeathVolume" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.504791, -255.672, -257.148)
+shape = SubResource("BoxShape3D_6rf4p")
+
+[node name="apartment" parent="." instance=ExtResource("34")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.711356, -0.132479, -278.051)
+
+[node name="OmniLight3D2" parent="apartment" index="1"]
+visible = false
+
+[node name="FloorNWalls" parent="apartment" index="2"]
+layers = 4
+
+[node name="StaticBody3D" parent="apartment/FloorNWalls" index="0"]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape3D" parent="apartment/FloorNWalls/StaticBody3D" index="0"]
+process_mode = 4
+
+[node name="BathroomWall" parent="apartment" index="3"]
+layers = 4
+
+[node name="StaticBody3D" parent="apartment/BathroomWall" index="0"]
+collision_layer = 8
+collision_mask = 0
+
+[node name="Cabinets" parent="apartment" index="4"]
+layers = 4
+
+[node name="StaticBody3D" parent="apartment/Cabinets" index="0"]
+collision_layer = 8
+collision_mask = 0
+
+[node name="Counter" parent="apartment" index="5"]
+layers = 4
+
+[node name="StaticBody3D" parent="apartment/Counter" index="0"]
+collision_layer = 8
+collision_mask = 0
+
+[node name="Divider" parent="apartment" index="6"]
+layers = 4
+
+[node name="StaticBody3D" parent="apartment/Divider" index="0"]
+collision_layer = 8
+collision_mask = 0
+
+[node name="Sofa" parent="apartment" index="7"]
+layers = 4
+
+[node name="StaticBody3D" parent="apartment/Sofa" index="0"]
+collision_layer = 8
+collision_mask = 0
+
+[node name="table" parent="apartment" index="8"]
+layers = 4
+
+[node name="StaticBody3D" parent="apartment/table" index="0"]
+collision_layer = 8
+collision_mask = 0
+
+[node name="TV" parent="apartment" index="9"]
+layers = 4
+
+[node name="KitchenShelf" parent="apartment" index="10"]
+layers = 4
+
+[node name="blanket" parent="apartment" index="11"]
+layers = 4
+
+[node name="pipes" parent="apartment" index="12"]
+layers = 4
+
+[node name="plant" parent="apartment" index="13"]
+layers = 4
+
+[node name="Rug" parent="apartment" index="14"]
+layers = 4
+
+[node name="cooker" parent="apartment" index="15"]
+layers = 4
+
+[node name="outlet" parent="apartment" index="16"]
+layers = 4
+
+[node name="outlet_001" parent="apartment" index="17"]
+layers = 4
+
+[node name="outlet_002" parent="apartment" index="18"]
+layers = 4
+
+[node name="cable" parent="apartment" index="19"]
+layers = 4
+
+[node name="door" parent="apartment" index="20"]
+process_mode = 4
+visible = false
+layers = 4
+
+[node name="StaticBody3D" parent="apartment/door" index="0"]
+collision_layer = 8
+collision_mask = 0
+
+[node name="bathroom door" parent="apartment" index="21"]
+layers = 4
+
+[node name="plate" parent="apartment" index="22"]
+layers = 4
+
+[node name="plate_001" parent="apartment" index="23"]
+layers = 4
+
+[node name="plate_002" parent="apartment" index="24"]
+layers = 4
+
+[node name="plate_003" parent="apartment" index="25"]
+layers = 4
+
+[node name="charging mat" parent="apartment" index="26"]
+layers = 4
+
+[node name="gameboi" parent="apartment" index="27"]
+layers = 4
+
+[node name="lamp" parent="apartment" index="28"]
+layers = 4
+surface_material_override/1 = ExtResource("35")
+
+[node name="lamp_001" parent="apartment" index="29"]
+layers = 4
+surface_material_override/1 = ExtResource("35")
+
+[node name="lamp_002" parent="apartment" index="30"]
+layers = 4
+
+[node name="cable_001" parent="apartment" index="31"]
+layers = 4
+
+[node name="light" parent="apartment" index="32"]
+layers = 4
+surface_material_override/1 = ExtResource("35")
+
+[node name="manhole" parent="apartment" index="33"]
+transform = Transform3D(0.72786, 0, 0, 0, 0.124312, 0, 0, 0, 0.72786, -3.73417, 0, 0.484924)
+layers = 4
+
+[node name="StaticBody3D" parent="apartment/manhole" index="0"]
+collision_layer = 8
+collision_mask = 0
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="apartment/manhole" index="1"]
+stream = ExtResource("36")
+volume_db = -15.0
+pitch_scale = 0.76
+panning_strength = 1.5
+bus = &"Sounds"
+
+[node name="EndingTrigger" type="Node3D" parent="apartment"]
+script = ExtResource("37")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="apartment/EndingTrigger"]
+layer = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="apartment/EndingTrigger/CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("38")
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 82
+
+[node name="VBoxContainer" type="VBoxContainer" parent="apartment/EndingTrigger/CanvasLayer/MarginContainer"]
+layout_mode = 2
+alignment = 2
+
+[node name="Label" type="Label" parent="apartment/EndingTrigger/CanvasLayer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("39")
+text = "是我的错？"
+horizontal_alignment = 1
+vertical_alignment = 2
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="apartment/EndingTrigger"]
+libraries = {
+"": SubResource("AnimationLibrary_hvhkc")
+}
+
+[node name="wife_clothes" parent="apartment/EndingTrigger" instance=ExtResource("40")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.80078, 0.655374, -1.19605)
+
+[node name="Interactable" type="Area3D" parent="apartment/EndingTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.91443, 0.956989, -0.981725)
+script = ExtResource("41")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="apartment/EndingTrigger/Interactable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0258484, -0.114551, -0.125834)
+shape = SubResource("BoxShape3D_ch3ds")
+
+[node name="InteractGUI" type="Sprite3D" parent="apartment/EndingTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.91443, 0.956989, -1.1499)
+modulate = Color(0.831373, 0.470588, 0, 1)
+pixel_size = 0.005
+billboard = 1
+no_depth_test = true
+fixed_size = true
+texture_filter = 0
+render_priority = 2
+texture = ExtResource("42")
+
+[node name="HeavenTriggerArea3D" type="Area3D" parent="apartment/EndingTrigger"]
+process_mode = 4
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.78867, 0, 0.790292)
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("43")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="apartment/EndingTrigger/HeavenTriggerArea3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.48895, 0.951233, -0.789581)
+shape = SubResource("BoxShape3D_ustnb")
+
+[node name="HeavenPiton" type="Node3D" parent="apartment/EndingTrigger/HeavenTriggerArea3D"]
+script = ExtResource("44")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="apartment/EndingTrigger/HeavenTriggerArea3D/HeavenPiton"]
+transform = Transform3D(-4.37114e-08, -0.989821, 0.142318, 0, 0.142318, 0.989821, -1, 4.32665e-08, -6.22092e-09, 19.0488, 134.831, 0.00448471)
+omni_range = 0.0
+omni_attenuation = 0.0334929
+
+[node name="Piton" parent="apartment/EndingTrigger/HeavenTriggerArea3D/HeavenPiton" instance=ExtResource("45")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 19.049, 165, 0.004)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="apartment/EndingTrigger/HeavenTriggerArea3D/HeavenPiton"]
+libraries = {
+"": SubResource("AnimationLibrary_crwpn")
+}
+
+[node name="HellOmniLight3D" type="OmniLight3D" parent="apartment/EndingTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.76752, -0.717563, 0.449582)
+visible = false
+light_color = Color(1, 0.482353, 0, 1)
+light_volumetric_fog_energy = 13.415
+shadow_enabled = true
+
+[node name="HeavenSceneTrigger" type="Area3D" parent="apartment/EndingTrigger"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 23.8375, 134.831, 0.794777)
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("46")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="apartment/EndingTrigger/HeavenSceneTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2953, -42.4564, 10.5155)
+shape = SubResource("BoxShape3D_ulasp")
+
+[node name="FadeToWhite" type="ColorRect" parent="apartment/EndingTrigger/HeavenSceneTrigger"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="apartment/EndingTrigger/HeavenSceneTrigger/FadeToWhite"]
+libraries = {
+"": SubResource("AnimationLibrary_llfsq")
+}
+
+[node name="HellSceneArea3D" type="Area3D" parent="apartment/EndingTrigger" node_paths=PackedStringArray("death_volume")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.76566, -0.924983, 0.556296)
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("47")
+death_volume = NodePath("../../../DeathVolume")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="apartment/EndingTrigger/HellSceneArea3D"]
+shape = SubResource("BoxShape3D_ik0v1")
+
+[node name="Timer" type="Timer" parent="apartment/EndingTrigger/HellSceneArea3D"]
+wait_time = 7.0
+one_shot = true
+
+[node name="VolumeAnimationPlayer" type="AnimationPlayer" parent="apartment/EndingTrigger/HellSceneArea3D"]
+libraries = {
+"": SubResource("AnimationLibrary_ja1v8")
+}
+
+[node name="DarkWall" type="MeshInstance3D" parent="apartment"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 4.3909, 0, -99.744)
+mesh = SubResource("QuadMesh_ebic5")
+
+[node name="DarkWall2" type="MeshInstance3D" parent="apartment/DarkWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -200.808, 0, -0.0299988)
+mesh = SubResource("QuadMesh_njifr")
+skeleton = NodePath("../..")
+
+[node name="DarkWall3" type="MeshInstance3D" parent="apartment/DarkWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100.444, 50.635, -0.0299988)
+mesh = SubResource("QuadMesh_oui0f")
+skeleton = NodePath("../..")
+
+[node name="DarkWall4" type="MeshInstance3D" parent="apartment/DarkWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100.444, -48.385, -0.0299988)
+mesh = SubResource("QuadMesh_oui0f")
+skeleton = NodePath("../..")
+
+[node name="CompletionTimerLayer" parent="." instance=ExtResource("48")]
+
+[node name="Decal" parent="." instance=ExtResource("49")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.99912, -0.0422472, -277.103)
+size = Vector3(5, 5, 5)
+texture_albedo = ExtResource("50")
+texture_normal = ExtResource("51")
+texture_orm = null
+modulate = Color(1, 0, 0, 1)
+normal_fade = 0.999
+
+[node name="Decal10" parent="." instance=ExtResource("49")]
+transform = Transform3D(1, 0, 0, 0, -1, -8.74228e-08, 0, 8.74228e-08, -1, 0.99912, 3.34371, -275.872)
+size = Vector3(5, 5, 5)
+texture_albedo = ExtResource("50")
+texture_normal = ExtResource("51")
+texture_orm = null
+modulate = Color(1, 0, 0, 1)
+normal_fade = 0.999
+
+[node name="Decal11" parent="." instance=ExtResource("49")]
+transform = Transform3D(1, 0, 0, 0, -1, -8.74228e-08, 0, 8.74228e-08, -1, 0.99912, 3.34371, -279.888)
+size = Vector3(5, 5, 5.68958)
+texture_albedo = ExtResource("50")
+texture_normal = ExtResource("51")
+texture_orm = null
+modulate = Color(1, 0, 0, 1)
+normal_fade = 0.999
+
+[node name="Decal2" parent="." instance=ExtResource("49")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.464858, 1.79197, -275.772)
+size = Vector3(5, 5, 5)
+texture_albedo = ExtResource("50")
+texture_normal = ExtResource("51")
+texture_orm = null
+modulate = Color(1, 0, 0, 1)
+normal_fade = 0.999
+upper_fade = 1.0
+lower_fade = 1.0
+
+[node name="Decal12" parent="." instance=ExtResource("49")]
+transform = Transform3D(-4.37114e-08, 4.37114e-08, -1, 1, 0, -4.37114e-08, 0, -1, -4.37114e-08, 2.20306, 1.1722, -276.974)
+size = Vector3(5, 5, 5)
+texture_albedo = ExtResource("50")
+texture_normal = ExtResource("51")
+texture_orm = null
+modulate = Color(1, 0, 0, 1)
+normal_fade = 0.999
+upper_fade = 1.0
+lower_fade = 1.0
+
+[node name="Decal5" parent="." instance=ExtResource("49")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 2.61205, 1.79197, -278.344)
+size = Vector3(5, 5, 5)
+texture_albedo = ExtResource("50")
+texture_normal = ExtResource("51")
+texture_orm = null
+modulate = Color(1, 0, 0, 1)
+normal_fade = 0.999
+upper_fade = 1.0
+lower_fade = 1.0
+
+[node name="Decal6" parent="." instance=ExtResource("49")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 2.61205, 1.79197, -281.264)
+size = Vector3(5, 5, 5)
+texture_albedo = ExtResource("50")
+texture_normal = ExtResource("51")
+texture_orm = null
+modulate = Color(1, 0, 0, 1)
+normal_fade = 0.999
+upper_fade = 1.0
+lower_fade = 1.0
+
+[node name="Decal7" parent="." instance=ExtResource("49")]
+transform = Transform3D(-4.37114e-08, 4.37114e-08, 1, 1, 0, 4.37114e-08, 0, 1, -4.37114e-08, 0.524672, 2.13926, -282.295)
+size = Vector3(5, 0.15, 5)
+texture_albedo = ExtResource("50")
+texture_normal = ExtResource("51")
+texture_orm = null
+modulate = Color(1, 0, 0, 1)
+upper_fade = 1.0
+lower_fade = 1.0
+
+[node name="Decal3" parent="." instance=ExtResource("49")]
+transform = Transform3D(1.31134e-07, 1, 0, -1, 1.31134e-07, 0, 0, 0, 1, -0.0769384, 1.79197, -275.772)
+size = Vector3(5, 5, 5)
+texture_albedo = ExtResource("50")
+texture_normal = ExtResource("51")
+texture_orm = null
+modulate = Color(1, 0, 0, 1)
+normal_fade = 0.999
+upper_fade = 1.0
+lower_fade = 1.0
+
+[node name="Decal4" parent="." instance=ExtResource("49")]
+transform = Transform3D(1.31134e-07, 1, 0, -1, 1.31134e-07, 0, 0, 0, 1, -0.0769384, 1.79197, -278.569)
+size = Vector3(5, 5, 7.44336)
+texture_albedo = ExtResource("50")
+texture_normal = ExtResource("51")
+texture_orm = null
+modulate = Color(1, 0, 0, 1)
+normal_fade = 0.999
+upper_fade = 1.0
+lower_fade = 1.0
+
+[node name="Decal8" parent="." instance=ExtResource("49")]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 1.58661, 1.34402, -278.695)
+size = Vector3(3, 2, 4)
+normal_fade = 0.785
+
+[node name="Decal9" parent="." instance=ExtResource("49")]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 1.58661, 1.34402, -278.553)
+size = Vector3(3, 2, 4)
+normal_fade = 0.785
+
+[editable path="SaveManager/CheckpointManager/CheckpointVolume"]
+[editable path="SaveManager/CheckpointManager/CheckpointVolume2"]
+[editable path="Player"]
+[editable path="Player/fps_low_poly_dude"]
+[editable path="Player/fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster"]
+[editable path="Player/fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster/PDA/SubViewport/BaseCanvasLayer"]
+[editable path="Player/fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster/PDA/PdaMesh"]
+[editable path="Player/fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster"]
+[editable path="Player/fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster/BatteryCharger/pda"]
+[editable path="Player/fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/FlareGunHolster"]
+[editable path="DeathVolume"]
+[editable path="apartment"]

@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://bvcdind0b7mxq"]
+
+[ext_resource type="PackedScene" uid="uid://be6bm8ky14fde" path="res://scenes/button_prompts/button_prompt.tscn" id="1"]
+[ext_resource type="Texture2D" uid="uid://c0v2fllr6anph" path="res://sprites/button_icons/xbox_rt.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://baeuk8wxvuevh" path="res://sprites/kbm_icons/mouse_left.png" id="3"]
+
+[node name="ButtonPromptBatteryMech" instance=ExtResource("1")]
+custom_minimum_size = Vector2(0, 120)
+label_text = "当绑带中心上的点流动时，
+表示电池正在充电。
+按                   来改变流动方向。"
+controller_icon = ExtResource("2")
+kbm_icon = ExtResource("3")
+
+[node name="ControllerTextureRect" parent="HBoxContainer/Control" index="0"]
+offset_left = 170.0
+offset_top = -58.5
+offset_right = 234.0
+offset_bottom = 5.5
+
+[node name="KBMTextureRect" parent="HBoxContainer/Control" index="1"]
+offset_left = 170.0
+offset_top = -58.5
+offset_right = 234.0
+offset_bottom = 5.5
+
+[node name="Label" parent="HBoxContainer" index="1"]
+text = "当绑带中心上的点流动时，
+表示电池正在充电。
+按                   来改变流动方向。"

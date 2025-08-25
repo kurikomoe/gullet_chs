@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3 uid="uid://cx3khksx7rde1"]
+
+[ext_resource type="PackedScene" uid="uid://be6bm8ky14fde" path="res://scenes/button_prompts/button_prompt.tscn" id="1"]
+
+[node name="ButtonPromptTetherDistanceCheck" instance=ExtResource("1")]
+custom_minimum_size = Vector2(0, 97.04)
+offset_top = -16.0
+offset_bottom = 63.0
+label_text = "查看你的左侧装置以了解
+系绳的剩余长度
+和你的下降速度。"
+
+[node name="HBoxContainer" parent="." index="0"]
+offset_top = -25.5
+offset_bottom = 29.5
+
+[node name="Control" parent="HBoxContainer" index="0"]
+visible = false
+
+[node name="Label" parent="HBoxContainer" index="1"]
+text = "查看你的左侧装置以了解
+系绳的剩余长度
+和你的下降速度。"

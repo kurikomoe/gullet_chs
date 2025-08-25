@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="EntryText" load_steps=2 format=3 uid="uid://kndhjlqr0s2m"]
+
+[ext_resource type="Script" path="res://scripts/entry_text.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+slides = ["[正在从数据芯片加载用户日志]", "[用户：Jane]", "真希望 Tony 和 Ahmed 别老把他们的破烂到处乱丢。", "我感觉自己像他们的老妈，老是在他们后面收拾。", "我总是在远征时发现他们用完的系绳，码头的灯杆上挂着脏衣服，床边还有口粮罐头。", "要不是脑袋长在脖子上，这帮蠢货早就把脑袋给弄丢了。"]

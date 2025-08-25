@@ -1,0 +1,179 @@
+[gd_scene load_steps=13 format=3 uid="uid://cr7rsmxvpm7of"]
+
+[ext_resource type="PackedScene" uid="uid://ctgk3y1w1rrfh" path="res://scenes/main_menu.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/monster_menu.gd" id="2"]
+[ext_resource type="AudioStream" uid="uid://ceidhuv6trm6r" path="res://audio/sounds/monster/quiet_weeping.mp3" id="3"]
+[ext_resource type="Material" uid="uid://b4ii4gwiy0od1" path="res://resources/mat_p_kill_scene_dust.tres" id="4"]
+[ext_resource type="Material" uid="uid://dwxmtn08ds3rl" path="res://resources/mat_dust_float.tres" id="5"]
+[ext_resource type="PackedScene" uid="uid://cggfljxrdmiwp" path="res://models/fps_low_poly_dude.glb" id="6"]
+[ext_resource type="Script" path="res://models/play_drop.gd" id="7"]
+
+[sub_resource type="Environment" id="Environment_bfuwq"]
+background_mode = 1
+background_color = Color(0.0705882, 0, 0, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_ps17o"]
+material = ExtResource("5")
+size = Vector2(0.1, 0.1)
+
+[sub_resource type="Animation" id="Animation_1ym3o"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("fps_low_poly_dude:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(4.219, 13.5125, -6.78819)]
+}
+
+[sub_resource type="Animation" id="Animation_ah88t"]
+resource_name = "float_down"
+length = 25.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("fps_low_poly_dude:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(3, 25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(4.219, 13.5125, -6.78819), Vector3(4.219, -10.6231, -6.78819)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xcy04"]
+_data = {
+"RESET": SubResource("Animation_1ym3o"),
+"float_down": SubResource("Animation_ah88t")
+}
+
+[node name="MainMenu" instance=ExtResource("1")]
+
+[node name="Menu" parent="." index="1"]
+script = ExtResource("2")
+
+[node name="LogoTextureRect" parent="Menu/GUI" index="0"]
+visible = false
+
+[node name="ContinueGameButton" parent="Menu/GUI/MarginContainer/MainVBoxContainer" index="0"]
+text = "继续"
+
+[node name="NewGameButton" parent="Menu/GUI/MarginContainer/MainVBoxContainer" index="1"]
+visible = false
+
+[node name="SettingsButton" parent="Menu/GUI/MarginContainer/MainVBoxContainer" index="2"]
+visible = false
+
+[node name="QuitButton" parent="Menu/GUI/MarginContainer/MainVBoxContainer" index="3"]
+visible = false
+tooltip_text = "退出游戏"
+text = "屈服"
+
+[node name="SuccumbButton" type="Button" parent="Menu/GUI/MarginContainer/MainVBoxContainer" index="4"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_hover_color = Color(0.572549, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.572549, 0, 0, 1)
+text = "放弃"
+
+[node name="Label" parent="Menu" index="1"]
+visible = false
+
+[node name="AudioStreamPlayer" parent="." index="2"]
+volume_db = -80.0
+
+[node name="WorldEnvironment" parent="." index="3"]
+environment = SubResource("Environment_bfuwq")
+
+[node name="Starlight" parent="." index="5"]
+visible = false
+
+[node name="BoatSpotLight3D" parent="." index="6"]
+visible = false
+
+[node name="boat2" parent="." index="7"]
+visible = false
+
+[node name="LPWater" parent="." index="8"]
+visible = false
+
+[node name="AudioStreamPlayer3D" parent="LPWater" index="0"]
+volume_db = 23.594
+pitch_scale = 0.18
+
+[node name="big_mouth_3" parent="." index="9"]
+visible = false
+
+[node name="WeepingAudioStreamPlayer" type="AudioStreamPlayer3D" parent="." index="11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.84632, 2.33177, 16.7562)
+stream = ExtResource("3")
+attenuation_model = 1
+volume_db = -18.221
+pitch_scale = 0.9
+autoplay = true
+panning_strength = 3.0
+bus = &"Sounds"
+
+[node name="WeepingAudioStreamPlayer2" type="AudioStreamPlayer3D" parent="." index="12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.75699, 2.33177, -21.1901)
+stream = ExtResource("3")
+attenuation_model = 1
+volume_db = -18.79
+pitch_scale = 1.1
+autoplay = true
+panning_strength = 3.0
+bus = &"Sounds"
+
+[node name="먼지" type="GPUParticles3D" parent="." index="13"]
+transform = Transform3D(1, 0, -1.06581e-14, 0, 1, 0, 1.06581e-14, 0, 1, 0, 1.80432, 0)
+amount = 250000
+lifetime = 5.0
+preprocess = 20.0
+draw_order = 3
+process_material = ExtResource("4")
+draw_pass_1 = SubResource("QuadMesh_ps17o")
+
+[node name="fps_low_poly_dude" parent="." index="14" instance=ExtResource("6")]
+transform = Transform3D(-0.999157, 3.58923e-09, 0.041056, 0, -1, 8.74228e-08, 0.041056, 8.73491e-08, 0.999157, 4.219, 13.5125, -6.78819)
+script = ExtResource("7")
+
+[node name="Skeleton3D" parent="fps_low_poly_dude/Armature" index="0"]
+bones/2/rotation = Quaternion(-0.12035, -0.279339, 0.874875, -0.376934)
+bones/3/rotation = Quaternion(0.462588, -0.301591, -0.0406314, 0.832709)
+bones/4/rotation = Quaternion(2.74636e-09, 3.4177e-07, -0.0113636, 0.999935)
+bones/5/rotation = Quaternion(-6.23108e-08, -3.76526e-08, -0.092256, 0.995735)
+bones/7/rotation = Quaternion(-1.32752e-07, -7.13985e-09, -0.118952, 0.9929)
+bones/9/rotation = Quaternion(0.0136526, 0.0672079, 0.994782, -0.075535)
+bones/9/scale = Vector3(1.00005, 1, 1)
+bones/10/rotation = Quaternion(-0.320402, 0.000234315, -0.0458892, 0.946169)
+bones/11/rotation = Quaternion(0.35253, 0.055562, -0.0467649, 0.932978)
+bones/11/scale = Vector3(1.00002, 1, 1)
+bones/12/rotation = Quaternion(0.00561846, 0.381012, 0.920038, 0.091262)
+bones/12/scale = Vector3(1.00005, 1, 1)
+bones/13/rotation = Quaternion(-0.530445, -0.000207684, 0.0759723, 0.844308)
+bones/14/rotation = Quaternion(0.216558, -0.0383496, 0.037397, 0.974799)
+bones/14/scale = Vector3(1.00002, 1, 1)
+bones/15/rotation = Quaternion(0.117858, -0.321606, 0.882139, 0.323279)
+bones/16/rotation = Quaternion(0.250639, 0.130991, 0.0467461, 0.958038)
+bones/17/rotation = Quaternion(2.74636e-09, -3.4177e-07, 0.0113636, 0.999935)
+bones/18/rotation = Quaternion(-6.23108e-08, 3.76526e-08, 0.092256, 0.995735)
+bones/20/rotation = Quaternion(-1.32752e-07, 7.13985e-09, 0.118952, 0.9929)
+bones/22/position = Vector3(0.166646, 0.152535, -0.200742)
+bones/22/rotation = Quaternion(0.0109618, -0.951343, 0.306048, -0.0340744)
+bones/23/position = Vector3(-0.166646, 0.245375, 0.122862)
+bones/23/rotation = Quaternion(-0.00915026, -0.966154, 0.255471, 0.0346049)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="15"]
+libraries = {
+"": SubResource("AnimationLibrary_xcy04")
+}
+autoplay = "float_down"
+
+[editable path="Menu/GUI"]
+[editable path="fps_low_poly_dude"]

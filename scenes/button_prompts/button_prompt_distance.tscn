@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://benio2afol67d"]
+
+[ext_resource type="PackedScene" uid="uid://be6bm8ky14fde" path="res://scenes/button_prompts/button_prompt.tscn" id="1"]
+
+[node name="ButtonPromptDistance" instance=ExtResource("1")]
+custom_minimum_size = Vector2(0, 109.67)
+label_text = "如果你走得太远，你会与系绳断开连接。
+你可以回到范围内以重新连接。"
+
+[node name="Control" parent="HBoxContainer" index="0"]
+visible = false
+
+[node name="Label" parent="HBoxContainer" index="1"]
+text = "如果你走得太远，你会与系绳断开连接。
+你可以回到范围内以重新连接。"

@@ -1,0 +1,60 @@
+[gd_scene load_steps=3 format=3 uid="uid://c7swusguo3y17"]
+
+[ext_resource type="PackedScene" uid="uid://be6bm8ky14fde" path="res://scenes/button_prompts/button_prompt.tscn" id="1"]
+[ext_resource type="FontFile" uid="uid://djfe65mq86k3l" path="res://fonts/palab.ttf" id="2"]
+
+[node name="ButtonPromptBrake2" instance=ExtResource("1")]
+custom_minimum_size = Vector2(0, 88.62)
+label_text = ""
+controller_icon = null
+kbm_icon = null
+
+[node name="ControllerTextureRect" parent="HBoxContainer/Control" index="0"]
+texture = null
+
+[node name="Label" type="Label" parent="HBoxContainer/Control/ControllerTextureRect" index="0"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -538.0
+offset_top = -101.0
+offset_right = 617.0
+offset_bottom = 108.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 48
+text = "所以如果你完全扣住扳机你会停止，
+如果你扣到一半你会以半速下降，
+如果你松开扳机你会坠落。"
+horizontal_alignment = 1
+
+[node name="KBMTextureRect" parent="HBoxContainer/Control" index="1"]
+visible = true
+texture = null
+
+[node name="Label" type="Label" parent="HBoxContainer/Control/KBMTextureRect" index="0"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -530.0
+offset_top = -101.0
+offset_right = 609.0
+offset_bottom = 108.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("2")
+theme_override_font_sizes/font_size = 48
+text = "所以如果你按住全部4个键你会停止，
+如果你按住2个键你会以半速下降，
+如果你不按这些键中的任何一个你会坠落。"
+horizontal_alignment = 1
+
+[node name="Label" parent="HBoxContainer" index="1"]
+text = ""

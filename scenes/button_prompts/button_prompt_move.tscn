@@ -1,0 +1,60 @@
+[gd_scene load_steps=7 format=3 uid="uid://ebjs7uok0o4d"]
+
+[ext_resource type="PackedScene" uid="uid://be6bm8ky14fde" path="res://scenes/button_prompts/button_prompt.tscn" id="1"]
+[ext_resource type="Texture2D" uid="uid://7urear474cy0" path="res://sprites/button_icons/switch_stick_l.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://kpwsmjgfmaa7" path="res://sprites/kbm_icons/keyboard_w.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://clyec3aigsfvv" path="res://sprites/kbm_icons/keyboard_s.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://cmukqea0mjljd" path="res://sprites/kbm_icons/keyboard_a.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://dr2o15yqbk7b3" path="res://sprites/kbm_icons/keyboard_d.png" id="6"]
+
+[node name="ButtonPromptMove" instance=ExtResource("1")]
+custom_minimum_size = Vector2(0, 82)
+label_text = "移动"
+controller_icon = ExtResource("2")
+kbm_icon = ExtResource("3")
+
+[node name="HBoxContainer" parent="." index="0"]
+offset_top = -24.0
+offset_bottom = 1.0
+
+[node name="KBMTextureRect" parent="HBoxContainer/Control" index="1"]
+texture = ExtResource("3")
+
+[node name="KBMTextureRect2" type="TextureRect" parent="HBoxContainer/Control/KBMTextureRect" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 53.875
+offset_bottom = 53.875
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("4")
+
+[node name="KBMTextureRect3" type="TextureRect" parent="HBoxContainer/Control/KBMTextureRect/KBMTextureRect2" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -53.35
+offset_right = -53.35
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("5")
+
+[node name="KBMTextureRect4" type="TextureRect" parent="HBoxContainer/Control/KBMTextureRect/KBMTextureRect2" index="1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 52.53
+offset_right = 52.53
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("6")

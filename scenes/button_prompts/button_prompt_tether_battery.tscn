@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://bg3678cysdl7p"]
+
+[ext_resource type="PackedScene" uid="uid://be6bm8ky14fde" path="res://scenes/button_prompts/button_prompt.tscn" id="1"]
+
+[node name="ButtonPromptTetherBattery" instance=ExtResource("1")]
+custom_minimum_size = Vector2(0, 90)
+label_text = "连接到系绳点会消耗电量。
+当电量耗尽时，系绳将关闭，
+你会坠落"
+
+[node name="Control" parent="HBoxContainer" index="0"]
+visible = false
+
+[node name="ControllerTextureRect" parent="HBoxContainer/Control" index="0"]
+visible = false
+
+[node name="Label" parent="HBoxContainer" index="1"]
+text = "连接到系绳点会消耗电量。
+当电量耗尽时，系绳将关闭，
+你会坠落"

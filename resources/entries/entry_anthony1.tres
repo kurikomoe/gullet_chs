@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="EntryText" load_steps=2 format=3 uid="uid://dpdm3w11o20g5"]
+
+[ext_resource type="Script" path="res://scripts/entry_text.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+slides = ["[正在从数据芯片加载用户日志]", "[用户：Anthony]", "昨晚和 Jesse 他们几个人喝了几杯。", "他比平时多喝了点，一直喋喋不休地说不知道我们的远征到底有什么意义。", "我告诉他，知道这种话在这儿不能乱说。", "想着今天早上去看看他。", "他床上唯一的东西", "就是他的防护服。", "...", "这是这次部署中的第3个了……"]

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="EntryText" load_steps=2 format=3 uid="uid://bbjfpnrx8nsq0"]
+
+[ext_resource type="Script" path="res://scripts/entry_text.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+slides = ["[正在从损坏的数据芯片恢复数据]", "[用户：Ahmed]", "—现在我的头很痛。我快到了。", "...", "我想我刚看到什么。", "...", "我发誓它看起来就像—", "[已恢复数据结束]"]

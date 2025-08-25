@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="EntryText" load_steps=2 format=3 uid="uid://dtudtylblbknd"]
+
+[ext_resource type="Script" path="res://scripts/entry_text.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+slides = ["[正在从损坏的数据芯片恢复数据]", "[用户：Ahmed]", "个人日志
+10月21日", "-下一步是穿过 ICBH 在面颊上造成的创口。我只需要当心—", "...", "—没有任何证据能确认我新假设的有效性，但如果这是真的，那就意味着我仅仅只需要在家里看着他们就能阻止家人离开。", "我本可以建议轮班，我本可以—", "[已恢复数据结束]"]

@@ -1,0 +1,316 @@
+[gd_scene load_steps=28 format=3 uid="uid://bg117lm1nweuo"]
+
+[ext_resource type="Script" path="res://scripts/crawlspace.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://dc1i25c28x2x6" path="res://audio/sounds/player_footstep/wet_slide/step_slide_wet-01.mp3" id="2"]
+[ext_resource type="AudioStream" uid="uid://urung2kj7wus" path="res://audio/sounds/player_footstep/wet_slide/step_slide_wet-02.mp3" id="3"]
+[ext_resource type="AudioStream" uid="uid://cnrq0domgpjw8" path="res://audio/sounds/player_footstep/wet_slide/step_slide_wet-03.mp3" id="4"]
+[ext_resource type="AudioStream" uid="uid://510ewioj1pus" path="res://audio/sounds/monster/monster_startle.mp3" id="5"]
+[ext_resource type="AudioStream" uid="uid://br8702nfbshnh" path="res://audio/sounds/monster/monster_breathing.mp3" id="6"]
+[ext_resource type="AudioStream" uid="uid://ceidhuv6trm6r" path="res://audio/sounds/monster/quiet_weeping.mp3" id="7"]
+[ext_resource type="Script" path="res://scripts/shaky_cine_cam.gd" id="8"]
+[ext_resource type="Texture2D" uid="uid://be3vsmrceless" path="res://sprites/light_03.png" id="9"]
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="10"]
+[ext_resource type="Texture2D" uid="uid://dh0jqhbhixhfw" path="res://sprites/interact.png" id="11"]
+[ext_resource type="Theme" uid="uid://7tddkouifmax" path="res://GUI/main_theme.tres" id="12"]
+[ext_resource type="PackedScene" uid="uid://dawde6a26bsgk" path="res://models/guilt_monster.glb" id="13"]
+[ext_resource type="Script" path="res://scripts/deletion_area3D.gd" id="14"]
+
+[sub_resource type="Curve" id="Curve_g7olx"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 1.4, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_qdydw"]
+frequency = 0.0483
+
+[sub_resource type="Curve" id="Curve_y2jgu"]
+_data = [Vector2(0, 0), 0.0, 1.97778, 0, 1, Vector2(0.505618, 1), 0.0, 0.0, 0, 0, Vector2(0.750562, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.66467, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j5e4a"]
+size = Vector3(1.49167, 1.35664, 0.488233)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f5sls"]
+size = Vector3(1.49167, 1.35664, 0.488233)
+
+[sub_resource type="Animation" id="Animation_romxf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_qf5e0"]
+resource_name = "hide_message"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ye0tk"]
+resource_name = "show_message"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ebo7n"]
+_data = {
+"RESET": SubResource("Animation_romxf"),
+"hide_message": SubResource("Animation_qf5e0"),
+"show_message": SubResource("Animation_ye0tk")
+}
+
+[sub_resource type="Animation" id="Animation_ahmj5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("guilt_monster:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.108124, -2.42368, 1.36437)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("guilt_monster:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("guilt_monster:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_m2jxr"]
+resource_name = "run_away_hehe"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("guilt_monster:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.2, 1),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [Vector3(0.108124, -2.42368, 1.36437), Vector3(1.10812, -3.42368, 1.36437)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("guilt_monster:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(2, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 1.5708, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("guilt_monster:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8r638"]
+_data = {
+"RESET": SubResource("Animation_ahmj5"),
+"run_away_hehe": SubResource("Animation_m2jxr")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qaox8"]
+size = Vector3(100, 75, 1)
+
+[node name="CrawlSpace" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.107504, 1.81136, 3.38237)
+script = ExtResource("1")
+step_sounds = [ExtResource("2"), ExtResource("3"), ExtResource("4")]
+step_curve = SubResource("Curve_g7olx")
+monster_startle_sound = ExtResource("5")
+monster_breathe_sound = ExtResource("6")
+monster_weep_sound = ExtResource("7")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+script = ExtResource("8")
+noise = SubResource("FastNoiseLite_qdydw")
+trauma_curve = SubResource("Curve_y2jgu")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Camera3D"]
+bus = &"Sounds"
+
+[node name="HeadLamp" type="SpotLight3D" parent="Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 0.996195, 0.0871557, 0, -0.0871557, 0.996195, 0, 0.02906, -0.265979)
+visible = false
+light_color = Color(1, 0.847059, 0.74902, 1)
+light_indirect_energy = 16.0
+light_volumetric_fog_energy = 0.212
+light_projector = ExtResource("9")
+shadow_enabled = true
+spot_range = 15.0
+spot_attenuation = 0.287175
+spot_angle_attenuation = 5.09824
+
+[node name="EntranceMarker" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -0.103842, -0.203529, 1.4664)
+
+[node name="ExitMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.103842, -0.203529, 18.3671)
+
+[node name="EntranceInteractable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11789, 2.03553)
+script = ExtResource("10")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EntranceInteractable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.125834)
+shape = SubResource("BoxShape3D_j5e4a")
+
+[node name="ExitInteractable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 17.8712)
+script = ExtResource("10")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitInteractable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.14137, -0.186133, -0.125834)
+shape = SubResource("BoxShape3D_f5sls")
+
+[node name="InteractGUI" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11789, 1.74825)
+modulate = Color(0, 1, 1, 0.768627)
+pixel_size = 0.005
+billboard = 1
+no_depth_test = true
+fixed_size = true
+texture_filter = 0
+render_priority = 2
+texture = ExtResource("11")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("12")
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="Label" type="Label" parent="MarginContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+text = "太窄了。我回不去了。"
+horizontal_alignment = 1
+vertical_alignment = 2
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="MsgAnimationPlayer" type="AnimationPlayer" parent="MarginContainer/Label"]
+libraries = {
+"": SubResource("AnimationLibrary_ebo7n")
+}
+
+[node name="MessageTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="guilt_monster" parent="." instance=ExtResource("13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.108124, -2.42368, 1.36437)
+metadata/_edit_group_ = true
+
+[node name="Skeleton3D" parent="guilt_monster/Armature" index="0"]
+bones/0/rotation = Quaternion(-0.024574, -3.75345e-20, 1.88031e-18, 0.999698)
+bones/1/rotation = Quaternion(0.133285, 1.18146e-07, 1.58888e-08, 0.991078)
+bones/2/rotation = Quaternion(-0.00715661, -0.0266861, 0.987823, -0.153111)
+bones/3/rotation = Quaternion(1.38046e-07, 3.08577e-07, -0.0487349, 0.998812)
+bones/8/rotation = Quaternion(-1.23305e-07, -1.19331e-07, -0.0441263, 0.999026)
+bones/9/rotation = Quaternion(0.0788219, 0.00135222, 0.995459, -0.0533539)
+bones/9/scale = Vector3(1.00005, 1, 0.999999)
+bones/10/rotation = Quaternion(-0.0764548, 0.000247381, -0.0109501, 0.997013)
+bones/11/rotation = Quaternion(0.599796, 0.0495834, -0.0751671, 0.79507)
+bones/11/scale = Vector3(1.00002, 0.999998, 1)
+bones/12/rotation = Quaternion(-0.0683656, 0.000992538, 0.996279, 0.0524743)
+bones/12/scale = Vector3(1.00005, 1, 0.999999)
+bones/13/rotation = Quaternion(-0.0764548, -0.00024738, 0.0109501, 0.997013)
+bones/14/rotation = Quaternion(0.600667, -0.0408143, 0.0694114, 0.795434)
+bones/14/scale = Vector3(1.00002, 0.999998, 1)
+bones/15/rotation = Quaternion(0.00336909, -0.0170952, 0.986989, 0.15984)
+bones/16/rotation = Quaternion(1.38046e-07, -3.08577e-07, 0.0487349, 0.998812)
+bones/21/rotation = Quaternion(-1.23305e-07, 1.19331e-07, 0.0441263, 0.999026)
+bones/22/rotation = Quaternion(0.0253103, -0.706654, 0.706654, -0.0253103)
+bones/23/rotation = Quaternion(-0.0253103, -0.706654, 0.706654, 0.0253103)
+
+[node name="AnimationPlayer" parent="guilt_monster" index="1"]
+autoplay = "idle"
+
+[node name="MonsterAudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="guilt_monster"]
+stream = ExtResource("7")
+unit_size = 1.0
+bus = &"SmallIndoorReverb"
+area_mask = 0
+
+[node name="MonsterMover" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_8r638")
+}
+
+[node name="DeletionArea3D" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -31.2068, 10.9531)
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("14")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DeletionArea3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, -12.5, 0)
+shape = SubResource("BoxShape3D_qaox8")
+
+[editable path="guilt_monster"]

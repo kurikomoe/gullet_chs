@@ -1,0 +1,160 @@
+[gd_scene load_steps=8 format=3 uid="uid://dp2o5am2ln7ov"]
+
+[ext_resource type="PackedScene" uid="uid://be6bm8ky14fde" path="res://scenes/button_prompts/button_prompt.tscn" id="1"]
+[ext_resource type="Texture2D" uid="uid://c2yp3tct1soml" path="res://sprites/button_icons/xbox_lt.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dr2o15yqbk7b3" path="res://sprites/kbm_icons/keyboard_d.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://clyec3aigsfvv" path="res://sprites/kbm_icons/keyboard_s.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://cmukqea0mjljd" path="res://sprites/kbm_icons/keyboard_a.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://fqklk2m32bw0" path="res://sprites/kbm_icons/keyboard_shift.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://d2d20g1bditcq" path="res://sprites/button_icons/switch_button_plus.png" id="7"]
+
+[node name="ButtonPromptGrip" instance=ExtResource("1")]
+custom_minimum_size = Vector2(640, 146)
+label_text = "在速降时（按住）
+以捏紧左手刹车。
+按得越轻，刹车越弱。"
+controller_icon = ExtResource("2")
+kbm_icon = ExtResource("3")
+
+[node name="HBoxContainer" parent="." index="0"]
+offset_top = -54.5
+offset_bottom = 54.5
+
+[node name="Control" parent="HBoxContainer" index="0"]
+size_flags_vertical = 4
+
+[node name="ControllerTextureRect" parent="HBoxContainer/Control" index="0"]
+visible = false
+offset_left = -15.0
+offset_top = -62.5
+offset_right = 49.0
+offset_bottom = 1.5
+
+[node name="Label2" type="Label" parent="HBoxContainer/Control/ControllerTextureRect" index="0"]
+layout_mode = 0
+offset_left = -72.0
+offset_top = -16.0
+offset_right = 134.0
+offset_bottom = 8.0
+theme_override_font_sizes/font_size = 22
+text = "摇杆"
+horizontal_alignment = 1
+
+[node name="KBMTextureRect" parent="HBoxContainer/Control" index="1"]
+visible = true
+offset_left = -13.0
+offset_top = -61.5
+offset_right = 51.0
+offset_bottom = 2.5
+texture = ExtResource("3")
+
+[node name="KBMTextureRect2" type="TextureRect" parent="HBoxContainer/Control/KBMTextureRect" index="0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -89.8633
+offset_right = -25.8633
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("4")
+
+[node name="KBMTextureRect3" type="TextureRect" parent="HBoxContainer/Control/KBMTextureRect" index="1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -183.863
+offset_right = -119.863
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("5")
+
+[node name="KBMTextureRect4" type="TextureRect" parent="HBoxContainer/Control/KBMTextureRect" index="2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -281.863
+offset_right = -217.863
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.65, 0.65)
+pivot_offset = Vector2(-46.105, -22.235)
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("6")
+
+[node name="KBMTextureRect5" type="TextureRect" parent="HBoxContainer/Control/KBMTextureRect" index="3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -193.863
+offset_top = 28.0
+offset_right = -129.863
+offset_bottom = 92.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.34, 0.34)
+pivot_offset = Vector2(-46.105, -22.235)
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("7")
+
+[node name="KBMTextureRect6" type="TextureRect" parent="HBoxContainer/Control/KBMTextureRect" index="4"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = 28.0
+offset_right = -36.0
+offset_bottom = 92.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.34, 0.34)
+pivot_offset = Vector2(-46.105, -22.235)
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("7")
+
+[node name="KBMTextureRect7" type="TextureRect" parent="HBoxContainer/Control/KBMTextureRect" index="5"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.00002
+offset_top = 28.0
+offset_right = 60.0
+offset_bottom = 92.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.34, 0.34)
+pivot_offset = Vector2(-46.105, -22.235)
+size_flags_horizontal = 4
+size_flags_vertical = 0
+texture = ExtResource("7")
+
+[node name="Label" type="Label" parent="HBoxContainer/Control/KBMTextureRect" index="6"]
+layout_mode = 0
+offset_left = -214.0
+offset_top = 58.0
+offset_right = -8.0
+offset_bottom = 85.0
+theme_override_font_sizes/font_size = 26
+text = "同时"
+
+[node name="Label" parent="HBoxContainer" index="1"]
+text = "在速降时（按住）
+以捏紧左手刹车。
+按得越轻，刹车越弱。"

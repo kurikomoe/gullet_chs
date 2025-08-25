@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://bilcu62tfiwop"]
+
+[ext_resource type="PackedScene" uid="uid://by1dhcrfhl57d" path="res://scenes/loading_screen.tscn" id="1"]
+
+[node name="LoadingScreenShaderComp" instance=ExtResource("1")]
+scene = 4
+
+[node name="Label" parent="CRT" index="0"]
+text = "少女祈祷中.."
+
+[node name="ColorRect" parent="." index="2"]
+visible = false

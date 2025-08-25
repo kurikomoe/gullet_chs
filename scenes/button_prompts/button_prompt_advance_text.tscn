@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3 uid="uid://bn57n6uv5cr7x"]
+
+[ext_resource type="PackedScene" uid="uid://bev76d8lwhrmy" path="res://scenes/button_prompts/button_prompt_plant.tscn" id="1"]
+
+[node name="ButtonPromptAdvanceText" instance=ExtResource("1")]
+custom_minimum_size = Vector2(0, 48)
+label_text = "下一句"
+
+[node name="ControllerTextureRect" parent="HBoxContainer/Control" index="0"]
+offset_left = -28.0
+offset_top = -29.5
+offset_right = 36.0
+offset_bottom = 34.5
+
+[node name="KBMTextureRect" parent="HBoxContainer/Control" index="1"]
+visible = true
+offset_left = -28.0
+offset_top = -29.5
+offset_right = 36.0
+offset_bottom = 34.5
+
+[node name="Label" parent="HBoxContainer" index="1"]
+text = "下一句"

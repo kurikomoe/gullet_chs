@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://d25rvvbmnpwnb"]
+
+[ext_resource type="PackedScene" uid="uid://be6bm8ky14fde" path="res://scenes/button_prompts/button_prompt.tscn" id="1"]
+[ext_resource type="Texture2D" uid="uid://btyf50aae2i4n" path="res://sprites/button_icons/xbox_button_menu.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://bhbvnd2vldi2a" path="res://sprites/kbm_icons/keyboard_escape.png" id="3"]
+
+[node name="ButtonPromptHistory" instance=ExtResource("1")]
+custom_minimum_size = Vector2(0, 75)
+label_text = "重要：
+以暂停并查看这些提示"
+controller_icon = ExtResource("2")
+kbm_icon = ExtResource("3")
+
+[node name="Label" parent="HBoxContainer" index="1"]
+text = "重要：
+以暂停并查看这些提示"

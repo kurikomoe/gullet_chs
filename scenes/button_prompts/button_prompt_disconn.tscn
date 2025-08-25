@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3 uid="uid://cgtwmsn05mrmd"]
+
+[ext_resource type="PackedScene" uid="uid://be6bm8ky14fde" path="res://scenes/button_prompts/button_prompt.tscn" id="1"]
+[ext_resource type="Texture2D" uid="uid://c0v2fllr6anph" path="res://sprites/button_icons/xbox_rt.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://baeuk8wxvuevh" path="res://sprites/kbm_icons/mouse_left.png" id="3"]
+
+[node name="ButtonPromptDisconn" instance=ExtResource("1")]
+custom_minimum_size = Vector2(0, 83.05)
+offset_top = -41.525
+offset_bottom = 64.25
+label_text = "在持有左侧装置时（轻触）以
+断开并重新连接到已植入的系绳。
+此操作可穿墙生效。"
+controller_icon = ExtResource("2")
+kbm_icon = ExtResource("3")
+
+[node name="HBoxContainer" parent="." index="0"]
+offset_top = -34.0
+offset_bottom = 29.0
+
+[node name="ControllerTextureRect" parent="HBoxContainer/Control" index="0"]
+offset_left = 44.0
+offset_top = -88.3625
+offset_right = 108.0
+offset_bottom = -24.3625
+
+[node name="KBMTextureRect" parent="HBoxContainer/Control" index="1"]
+offset_left = 44.0
+offset_top = -88.3625
+offset_right = 108.0
+offset_bottom = -24.3625
+
+[node name="Label" parent="HBoxContainer" index="1"]
+text = "在持有左侧装置时（轻触）以
+断开并重新连接到已植入的系绳。
+此操作可穿墙生效。"
+vertical_alignment = 1

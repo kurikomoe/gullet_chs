@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="EntryText" load_steps=2 format=3 uid="uid://bt3460kq57bli"]
+
+[ext_resource type="Script" path="res://scripts/entry_text.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+slides = ["一本湿透的说明书", "TTHR-32 是一种由重力供能的激光牵引装置，旨在用于太空探索期间的舱外活动（以下简称 EVA）。", "每个装置的核心是 Xtra-tech 的新型能量引导系统，几乎可以让任何以通用电源总线（Universal Power Bus）结尾的能量源驱动该系统。", "该系绳有三种型号，射程分别为100米、150米和［无法辨认］。上—", "（说明书太湿了，后面的内容已经看不清了……）"]

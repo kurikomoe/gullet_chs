@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://b5m1eq8hyfbq3"]
+
+[ext_resource type="PackedScene" uid="uid://be6bm8ky14fde" path="res://scenes/button_prompts/button_prompt.tscn" id="1"]
+[ext_resource type="Texture2D" uid="uid://n33v787san48" path="res://sprites/button_icons/switch_button_l.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://bpis6gd2r0jl6" path="res://sprites/kbm_icons/keyboard_space.png" id="3"]
+
+[node name="ButtonPromptDangleTurn" instance=ExtResource("1")]
+custom_minimum_size = Vector2(0, 74.215)
+label_text = "（短按）在悬挂时转向
+你正在看的方向。"
+controller_icon = ExtResource("2")
+kbm_icon = ExtResource("3")
+
+[node name="ControllerTextureRect" parent="HBoxContainer/Control" index="0"]
+offset_left = -24.0
+offset_top = -59.5
+offset_right = 40.0
+offset_bottom = 4.5
+
+[node name="KBMTextureRect" parent="HBoxContainer/Control" index="1"]
+offset_left = -23.0
+offset_top = -59.5
+offset_right = 41.0
+offset_bottom = 4.5
+
+[node name="Label" parent="HBoxContainer" index="1"]
+text = "（短按）在悬挂时转向
+你正在看的方向。"

@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://bwd3d7iwl2ucu"]
+
+[ext_resource type="PackedScene" uid="uid://be6bm8ky14fde" path="res://scenes/button_prompts/button_prompt.tscn" id="1"]
+
+[node name="FlareButtonPrompt" instance=ExtResource("1")]
+label_text = "信号枪有助于寻找前方的道路"
+
+[node name="Control" parent="HBoxContainer" index="0"]
+visible = false
+
+[node name="Label" parent="HBoxContainer" index="1"]
+text = "信号枪有助于寻找前方的道路"

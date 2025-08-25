@@ -1,0 +1,236 @@
+[gd_scene load_steps=20 format=3 uid="uid://cf4jpo8f4sw7t"]
+
+[ext_resource type="Script" path="res://scripts/gamma_check.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dv0dvn4wxudug" path="res://sprites/gamma_ref.png" id="2"]
+[ext_resource type="Script" path="res://GUI/gamma_adjust.gd" id="3"]
+[ext_resource type="Texture2D" uid="uid://dy0b6872s27ic" path="res://sprites/WhiteSquare.png" id="4"]
+[ext_resource type="Theme" uid="uid://7tddkouifmax" path="res://GUI/main_theme.tres" id="5"]
+[ext_resource type="PackedScene" uid="uid://birocpucjibkt" path="res://GUI/gamma_slider_item.tscn" id="6"]
+[ext_resource type="Texture2D" uid="uid://c0ml5frxqtl6h" path="res://sprites/headphone_icon.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://b3nu5fv17dtn" path="res://sprites/controller_recomm.png" id="8"]
+[ext_resource type="PackedScene" uid="uid://dsmvvf0wy32jx" path="res://GUI/gui_sounds.tscn" id="9"]
+[ext_resource type="AudioStream" uid="uid://btkvg8anxvqmc" path="res://audio/sounds/lapping_water.mp3" id="10"]
+
+[sub_resource type="Environment" id="Environment_qpe5j"]
+tonemap_mode = 2
+
+[sub_resource type="InputEventAction" id="InputEventAction_3ty8u"]
+action = &"ui_accept"
+
+[sub_resource type="Shortcut" id="Shortcut_078y2"]
+events = [SubResource("InputEventAction_3ty8u")]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wr53u"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2hf5s"]
+
+[sub_resource type="Animation" id="Animation_d88rn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/TextureRect:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer/TextureRect:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_e7qaa"]
+resource_name = "fade_in"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/TextureRect:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer/TextureRect:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"enable_skip"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_xac6r"]
+resource_name = "fade_out"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MarginContainer/TextureRect:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MarginContainer/TextureRect:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6d85l"]
+_data = {
+"RESET": SubResource("Animation_d88rn"),
+"fade_in": SubResource("Animation_e7qaa"),
+"fade_out": SubResource("Animation_xac6r")
+}
+
+[node name="AVCalibration" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+
+[node name="ReferenceImage" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.03814, -7.07357)
+cast_shadow = 0
+pixel_size = 0.015
+texture = ExtResource("2")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_qpe5j")
+script = ExtResource("3")
+
+[node name="BlackBackground" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11.1832)
+modulate = Color(0, 0, 0, 1)
+pixel_size = 8.2859
+texture = ExtResource("4")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5")
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 2
+
+[node name="GammaSlider" parent="MarginContainer/VBoxContainer" instance=ExtResource("6")]
+layout_mode = 2
+focus_mode = 2
+theme = ExtResource("5")
+
+[node name="GammaAcceptButton" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+shortcut = SubResource("Shortcut_078y2")
+text = "确认"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer"]
+visible = false
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer2"]
+layout_mode = 2
+text = "5050 汉化组推荐您使用耳机获得更好体验，
+
+调整你的音量直到这个声音处于一个舒适的中等音量。"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer2"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_wr53u")
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer2"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+texture = ExtResource("7")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 50
+theme_override_styles/separator = SubResource("StyleBoxEmpty_2hf5s")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 165
+alignment = 1
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer2/HBoxContainer"]
+layout_mode = 2
+text = "返回Gamma调整"
+
+[node name="VolumeAcceptButton" type="Button" parent="MarginContainer/VBoxContainer2/HBoxContainer"]
+layout_mode = 2
+text = "确认"
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer"]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+texture = ExtResource("8")
+
+[node name="GUISounds" parent="MarginContainer" node_paths=PackedStringArray("top_node") instance=ExtResource("9")]
+top_node = NodePath("..")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10")
+volume_db = -10.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_6d85l")
+}

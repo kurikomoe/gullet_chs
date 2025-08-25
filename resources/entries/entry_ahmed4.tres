@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="EntryText" load_steps=2 format=3 uid="uid://d11bj3hn4jeg0"]
+
+[ext_resource type="Script" path="res://scripts/entry_text.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+slides = ["[正在从数据芯片加载用户日志]", "[用户：Ahmed]", "个人日志
+10月21日", "Anthony 没能完成那次摆荡。", "现在只剩我一个人了。我自己甚至都带不回多少补给。", "我应该回去了。", "但我发誓我听到有个女人的声音从 ICBH 传来。", "我感觉我要失常了……", "听起来就和他们一模一样……"]

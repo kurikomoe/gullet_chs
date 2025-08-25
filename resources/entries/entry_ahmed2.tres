@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="EntryText" load_steps=2 format=3 uid="uid://spnme85xi86v"]
+
+[ext_resource type="Script" path="res://scripts/entry_text.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+slides = ["[从损坏的数据芯片中恢复数据]", "[用户：Ahmed]", "wei一能被用来判断谁会消失和什么时候会消失的线索只有很小的相关性，并且存在-", "-与未来或者消失的速率之间。", "而且这种相关性*非常*微弱。Jane、Soojin和Chris日复一日地挣扎的坚持着，同时他们还没有消失。", "但是，每两个失去希望同时还未没有消失的人中，就有一个会在某个晚上表现出绝望的行为，而第二天早上，只剩下他们的衣服。T-", "[恢复数据结束]"]

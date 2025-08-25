@@ -1,0 +1,32 @@
+[gd_scene load_steps=2 format=3 uid="uid://dj7lmgfnlpkdb"]
+
+[ext_resource type="PackedScene" uid="uid://bev76d8lwhrmy" path="res://scenes/button_prompts/button_prompt_plant.tscn" id="1"]
+
+[node name="ButtonPromptAscend" instance=ExtResource("1")]
+custom_minimum_size = Vector2(0, 96)
+label_text = " (HOLD) 在未持有装置时，
+上升到当前连接的系绳点"
+
+[node name="HBoxContainer" parent="." index="0"]
+modulate = Color(1, 1, 1, 1)
+
+[node name="Control" parent="HBoxContainer" index="0"]
+size_flags_vertical = 0
+
+[node name="ControllerTextureRect" parent="HBoxContainer/Control" index="0"]
+offset_left = -32.0
+offset_top = -5.5
+offset_right = 32.0
+offset_bottom = 58.5
+
+[node name="KBMTextureRect" parent="HBoxContainer/Control" index="1"]
+offset_left = -32.0
+offset_top = -5.5
+offset_right = 32.0
+offset_bottom = 58.5
+
+[node name="Label" parent="HBoxContainer" index="1"]
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = " (HOLD) 在未持有装置时，
+上升到当前连接的系绳点"

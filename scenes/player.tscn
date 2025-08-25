@@ -1,0 +1,1382 @@
+[gd_scene load_steps=145 format=3 uid="uid://lbv75vy0cpgi"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/fade_to_color.gd" id="2"]
+[ext_resource type="Shader" path="res://shaders/chromatic_abberation.gdshader" id="3"]
+[ext_resource type="Script" path="res://scripts/blur_panel.gd" id="4"]
+[ext_resource type="Shader" path="res://shaders/radial_blur.gdshader" id="5"]
+[ext_resource type="Script" path="res://scripts/radial_blur_panel.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/upgrade_margin_container.gd" id="7"]
+[ext_resource type="Theme" uid="uid://7tddkouifmax" path="res://GUI/main_theme.tres" id="8"]
+[ext_resource type="FontFile" uid="uid://djfe65mq86k3l" path="res://fonts/palab.ttf" id="9"]
+[ext_resource type="Script" path="res://scripts/camera_control.gd" id="10"]
+[ext_resource type="Texture2D" uid="uid://be3vsmrceless" path="res://sprites/light_03.png" id="11"]
+[ext_resource type="Script" path="res://scripts/head_lamp.gd" id="12"]
+[ext_resource type="AudioStream" uid="uid://0fhhqa0tni48" path="res://audio/sounds/bulb_flicker.mp3" id="13"]
+[ext_resource type="Script" path="res://scripts/head_sound_player.gd" id="14"]
+[ext_resource type="AudioStream" uid="uid://dkweg81c0avle" path="res://audio/sounds/switch/switch_on_01.mp3" id="15"]
+[ext_resource type="AudioStream" uid="uid://bxvguqp88g3qm" path="res://audio/sounds/switch/switch_on_02.mp3" id="16"]
+[ext_resource type="AudioStream" uid="uid://b4avv8xen0x86" path="res://audio/sounds/switch/switch_on_03.mp3" id="17"]
+[ext_resource type="AudioStream" uid="uid://1rnm1t17iygd" path="res://audio/sounds/switch/switch_off_01.mp3" id="18"]
+[ext_resource type="AudioStream" uid="uid://bm0n4lffgis7d" path="res://audio/sounds/switch/switch_off_02.mp3" id="19"]
+[ext_resource type="AudioStream" uid="uid://c5veei0bne4g8" path="res://audio/sounds/male_grunt/male_grunt-01.mp3" id="20"]
+[ext_resource type="AudioStream" uid="uid://dlrhq2l6kllwr" path="res://audio/sounds/male_grunt/male_grunt-02.mp3" id="21"]
+[ext_resource type="AudioStream" uid="uid://bw73xynwf8yl8" path="res://audio/sounds/male_grunt/male_grunt-03.mp3" id="22"]
+[ext_resource type="AudioStream" uid="uid://cw6fags17o74w" path="res://audio/sounds/male_grunt/male_grunt-04.mp3" id="23"]
+[ext_resource type="AudioStream" uid="uid://cbio05gvdbyg8" path="res://audio/sounds/male_grunt/player_hop_up_grunt-01.mp3" id="24"]
+[ext_resource type="AudioStream" uid="uid://i1c52aakucmv" path="res://audio/sounds/male_grunt/player_hop_up_grunt-02.mp3" id="25"]
+[ext_resource type="AudioStream" uid="uid://l3uqgsuy6vnr" path="res://audio/sounds/male_grunt/player_hop_up_grunt-03.mp3" id="26"]
+[ext_resource type="AudioStream" uid="uid://tbe4pdt16q5m" path="res://audio/sounds/male_grunt/player_hop_up_grunt-04.mp3" id="27"]
+[ext_resource type="AudioStream" uid="uid://c77bkn6ehqprb" path="res://audio/sounds/male_grunt/player_hop_up_grunt-05.mp3" id="28"]
+[ext_resource type="AudioStream" uid="uid://b4fa1pfrkv5r4" path="res://audio/sounds/male_grunt/player_hop_up_grunt-06.mp3" id="29"]
+[ext_resource type="AudioStream" uid="uid://0x6rmx03shdc" path="res://audio/sounds/holster/holster_electronic.mp3" id="30"]
+[ext_resource type="AudioStream" uid="uid://34m03u15qmex" path="res://audio/sounds/holster/unholster_electronic.mp3" id="31"]
+[ext_resource type="PackedScene" uid="uid://cebp3vrlxbi0x" path="res://scenes/fps_low_poly_dude.tscn" id="32"]
+[ext_resource type="Script" path="res://scripts/body.gd" id="33"]
+[ext_resource type="PackedScene" uid="uid://0y5moqihh1x6" path="res://models/battery.glb" id="34"]
+[ext_resource type="AudioStream" uid="uid://7ekjdemq7whc" path="res://audio/sounds/machine_power_off.ogg" id="35"]
+[ext_resource type="Script" path="res://scripts/battery_audio_stream_player.gd" id="36"]
+[ext_resource type="AudioStream" uid="uid://chplg5ekup20n" path="res://audio/machine_power_up.mp3" id="37"]
+[ext_resource type="PackedScene" uid="uid://vepjxuocjmwq" path="res://scenes/holster.tscn" id="38"]
+[ext_resource type="PackedScene" uid="uid://bnnygcosnmd0w" path="res://models/pda_holster.glb" id="39"]
+[ext_resource type="Script" path="res://scripts/pda.gd" id="40"]
+[ext_resource type="Material" uid="uid://bga2mqt4dl810" path="res://resources/mat_lamp_light.tres" id="41"]
+[ext_resource type="Material" uid="uid://2lu26s814hv1" path="res://resources/mat_piton_light.tres" id="42"]
+[ext_resource type="Shape3D" uid="uid://1782agt7loqj" path="res://resources/piton_reconn_radius.tres" id="43"]
+[ext_resource type="PackedScene" uid="uid://cthywx4a2u7cl" path="res://scenes/pda_canvas_layer.tscn" id="44"]
+[ext_resource type="PackedScene" uid="uid://2eg5o33j4i67" path="res://models/pda.glb" id="45"]
+[ext_resource type="AudioStream" uid="uid://cwjpynla27lom" path="res://audio/sounds/switch/Clic03.mp3" id="46"]
+[ext_resource type="AudioStream" uid="uid://dunjro5w1bl87" path="res://audio/sounds/rappel/pda_alarm.mp3" id="47"]
+[ext_resource type="Material" uid="uid://c3b57o530yjoi" path="res://resources/mat_warning_light.tres" id="48"]
+[ext_resource type="Script" path="res://scripts/battery_charger.gd" id="49"]
+[ext_resource type="Shader" path="res://shaders/crt.gdshader" id="50"]
+[ext_resource type="Texture2D" uid="uid://fmtxwcltkv7o" path="res://sprites/battery_level_gray.png" id="51"]
+[ext_resource type="Texture2D" uid="uid://d0ynwk5yn2hg4" path="res://sprites/battery_level.png" id="52"]
+[ext_resource type="PackedScene" uid="uid://wyjcreiexiij" path="res://scenes/battery_mini_game.tscn" id="53"]
+[ext_resource type="Material" uid="uid://b5iuhvmbr30fg" path="res://resources/mat_battery_body.tres" id="54"]
+[ext_resource type="Material" uid="uid://c7lebsh33lfhw" path="res://resources/mat_lightlabel.tres" id="55"]
+[ext_resource type="Material" uid="uid://cm0rsi32iual5" path="res://resources/mat_pitonlabel.tres" id="56"]
+[ext_resource type="Script" path="res://scripts/flare_gun.gd" id="57"]
+[ext_resource type="PackedScene" uid="uid://4k05s0tkrce6" path="res://models/flare_gun.glb" id="58"]
+[ext_resource type="AudioStream" uid="uid://ddcnem6kdyj7m" path="res://audio/sounds/flare/flare_shot.mp3" id="59"]
+[ext_resource type="Animation" uid="uid://22kx1f3x80hj" path="res://resources/player_anim_saves/bend_wrists.res" id="60"]
+[ext_resource type="Animation" uid="uid://cibi3wsnmjkqy" path="res://resources/player_anim_saves/close_hand.res" id="61"]
+[ext_resource type="Animation" uid="uid://clxpmce22e85e" path="res://resources/player_anim_saves/default.res" id="62"]
+[ext_resource type="Animation" uid="uid://bx5u1b1mvp6pj" path="res://resources/player_anim_saves/drop.res" id="63"]
+[ext_resource type="Animation" uid="uid://cnv8ulcqxvhx6" path="res://resources/player_anim_saves/fall.res" id="64"]
+[ext_resource type="Animation" uid="uid://tyybebkuws62" path="res://resources/player_anim_saves/idle.res" id="65"]
+[ext_resource type="Animation" uid="uid://didh3aau6a241" path="res://resources/player_anim_saves/ouchie_land.res" id="66"]
+[ext_resource type="Animation" uid="uid://bytygjp0kew68" path="res://resources/piton_cast_save.res" id="67"]
+[ext_resource type="Animation" uid="uid://bwwrbuhrgbqhx" path="res://resources/player_anim_saves/rappel_air.res" id="68"]
+[ext_resource type="Animation" uid="uid://bu0d3mth3vcxr" path="res://resources/player_anim_saves/rappel_charged.res" id="69"]
+[ext_resource type="Animation" uid="uid://d17dsdq8vv1yx" path="res://resources/player_anim_saves/rappel_idle.res" id="70"]
+[ext_resource type="Animation" uid="uid://bnecpt6ymef20" path="res://resources/player_anim_saves/rappel_walk.res" id="71"]
+[ext_resource type="Animation" uid="uid://brdtd27yra3cs" path="res://resources/player_anim_saves/run.res" id="72"]
+[ext_resource type="Animation" uid="uid://bk4nexvspjqqr" path="res://resources/walk_save.res" id="73"]
+[ext_resource type="Script" path="res://scripts/right_shoulder_pivot.gd" id="74"]
+[ext_resource type="Script" path="res://scripts/right_hand_slot.gd" id="75"]
+[ext_resource type="Script" path="res://scripts/piton_target.gd" id="76"]
+[ext_resource type="Material" uid="uid://bnmn0xdpnlqfb" path="res://resources/mat_pitontarget.tres" id="77"]
+[ext_resource type="Material" uid="uid://c0vm5vma6orai" path="res://resources/mat_p_jump_player.tres" id="78"]
+[ext_resource type="Material" uid="uid://dy5c126ptu3lh" path="res://resources/mat_dust.tres" id="79"]
+[ext_resource type="Script" path="res://scripts/state_machine.gd" id="80"]
+[ext_resource type="Script" path="res://scripts/walking.gd" id="81"]
+[ext_resource type="AudioStream" uid="uid://dc1i25c28x2x6" path="res://audio/sounds/player_footstep/wet_slide/step_slide_wet-01.mp3" id="82"]
+[ext_resource type="AudioStream" uid="uid://urung2kj7wus" path="res://audio/sounds/player_footstep/wet_slide/step_slide_wet-02.mp3" id="83"]
+[ext_resource type="AudioStream" uid="uid://cnrq0domgpjw8" path="res://audio/sounds/player_footstep/wet_slide/step_slide_wet-03.mp3" id="84"]
+[ext_resource type="Script" path="res://scripts/rappelling.gd" id="85"]
+[ext_resource type="Script" path="res://scripts/falling.gd" id="86"]
+[ext_resource type="Script" path="res://scripts/dead.gd" id="87"]
+[ext_resource type="PackedScene" uid="uid://dc0sbx6tpuwfj" path="res://scenes/tether_line.tscn" id="88"]
+[ext_resource type="AudioStream" uid="uid://c526epbbc8i4m" path="res://audio/sounds/player_footstep/wet_slide/wet_slide_loop.mp3" id="89"]
+[ext_resource type="Script" path="res://scripts/velocity_volume_adjuster.gd" id="90"]
+[ext_resource type="AudioStream" uid="uid://o7ny8bixjn30" path="res://audio/sounds/pickup.mp3" id="91"]
+[ext_resource type="AudioStream" uid="uid://ck5fy8s4bt7kk" path="res://audio/sounds/wind_soft.mp3" id="92"]
+
+[sub_resource type="Animation" id="Animation_yccu7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_88th5"]
+resource_name = "death_fade"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_23th5"]
+resource_name = "fade_from_black"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ucu36"]
+resource_name = "fade_to_black"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_a6huj"]
+_data = {
+"RESET": SubResource("Animation_yccu7"),
+"death_fade": SubResource("Animation_88th5"),
+"fade_from_black": SubResource("Animation_23th5"),
+"fade_to_black": SubResource("Animation_ucu36")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c12pr"]
+resource_local_to_scene = true
+shader = ExtResource("3")
+shader_parameter/offset = 1.0
+
+[sub_resource type="Animation" id="Animation_gq63m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:blur_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_sjt2d"]
+resource_name = "ouchie_blur"
+length = 3.0
+loop_mode = 2
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:blur_amount")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.42, 3),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [0.01, 0.09, 0.01]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hrtnu"]
+_data = {
+"RESET": SubResource("Animation_gq63m"),
+"ouchie_blur": SubResource("Animation_sjt2d")
+}
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1f1x0"]
+resource_local_to_scene = true
+shader = ExtResource("5")
+shader_parameter/blur_center = Vector2(0.5, 0.5)
+shader_parameter/blur_power = 0.1
+shader_parameter/sampling_count = 6
+
+[sub_resource type="Animation" id="Animation_romxf"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_qf5e0"]
+resource_name = "hide_message"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_ye0tk"]
+resource_name = "show_message"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ebo7n"]
+_data = {
+"RESET": SubResource("Animation_romxf"),
+"hide_message": SubResource("Animation_qf5e0"),
+"show_message": SubResource("Animation_ye0tk")
+}
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_s81m2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c1wc8"]
+margin = 0.0
+radius = 0.4
+
+[sub_resource type="Curve" id="Curve_2s8dj"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 1.4, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_0tb6f"]
+fractal_octaves = 4
+
+[sub_resource type="Curve" id="Curve_h8fcv"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.130952, 1), 0.0, 0.0, 0, 0, Vector2(0.865079, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.12785, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Animation" id="Animation_dg2ql"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:light_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_nlt5y"]
+resource_name = "flicker"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:light_energy")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 0.0, 1.0, 0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sf58k"]
+_data = {
+"RESET": SubResource("Animation_dg2ql"),
+"flicker": SubResource("Animation_nlt5y")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aqkav"]
+emission_enabled = true
+emission = Color(0.686275, 0, 0.745098, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4v6xu"]
+material = SubResource("StandardMaterial3D_aqkav")
+size = Vector3(0.1, 0.1, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5i1ml"]
+size = Vector3(0.442334, 0.2, 0.550269)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_e0aj4"]
+viewport_path = NodePath("fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster/PDA/SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_gip04"]
+viewport_path = NodePath("fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster/PDA/SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_g5xe6"]
+viewport_path = NodePath("fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster/PDA/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n3s3c"]
+resource_local_to_scene = true
+albedo_color = Color(0, 0.360784, 0.00784314, 1)
+albedo_texture = SubResource("ViewportTexture_e0aj4")
+emission_enabled = true
+emission = Color(0.133333, 0.235294, 0, 1)
+emission_texture = SubResource("ViewportTexture_gip04")
+clearcoat_enabled = true
+clearcoat_roughness = 1.0
+subsurf_scatter_texture = SubResource("ViewportTexture_g5xe6")
+backlight = Color(0, 0.631373, 0, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_6p26t"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_n3s3c")
+
+[sub_resource type="BoxMesh" id="BoxMesh_rola3"]
+material = ExtResource("48")
+size = Vector3(0.2, 0.05, 0.05)
+
+[sub_resource type="Animation" id="Animation_xhf2p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:mesh:material:emission")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_jr8rx"]
+resource_name = "blink"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:mesh:material:emission")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jv23n"]
+_data = {
+"RESET": SubResource("Animation_xhf2p"),
+"blink": SubResource("Animation_jr8rx")
+}
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_2teq0"]
+viewport_path = NodePath("fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster/BatteryCharger/SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_gxupc"]
+viewport_path = NodePath("fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster/BatteryCharger/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_okoht"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0.117647, 1)
+albedo_texture = SubResource("ViewportTexture_2teq0")
+emission_enabled = true
+emission = Color(0, 0.25098, 0.00784314, 1)
+emission_texture = SubResource("ViewportTexture_gxupc")
+clearcoat_enabled = true
+clearcoat_roughness = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_htm8f"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_okoht")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q84vj"]
+shader = ExtResource("50")
+shader_parameter/overlay = false
+shader_parameter/scanlines_opacity = 0.4
+shader_parameter/scanlines_width = 0.25
+shader_parameter/grille_opacity = 0.3
+shader_parameter/resolution = Vector2(320, 320)
+shader_parameter/pixelate = false
+shader_parameter/roll = false
+shader_parameter/roll_speed = 8.0
+shader_parameter/roll_size = 0.0
+shader_parameter/roll_variation = 0.1
+shader_parameter/distort_intensity = 0.05
+shader_parameter/noise_opacity = 0.4
+shader_parameter/noise_speed = 5.0
+shader_parameter/static_noise_intensity = 0.06
+shader_parameter/aberration = 0.0600001
+shader_parameter/brightness = 1.4
+shader_parameter/discolor = true
+shader_parameter/warp_amount = 1.0
+shader_parameter/clip_warp = false
+shader_parameter/vignette_intensity = 0.4
+shader_parameter/vignette_opacity = 0.5
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_l06ii"]
+material = ExtResource("55")
+size = Vector2(0.05, 0.05)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_cf3hn"]
+material = ExtResource("56")
+size = Vector2(0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_l6axi"]
+material = ExtResource("41")
+size = Vector3(0.05, 0.05, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_w6f4i"]
+material = ExtResource("42")
+size = Vector3(0.05, 0.05, 0.05)
+
+[sub_resource type="Animation" id="Animation_17rwf"]
+resource_name = "piton_cast_001"
+length = 0.625
+tracks/0/type = "rotation_3d"
+tracks/0/imported = true
+tracks/0/enabled = true
+tracks/0/path = NodePath("Armature/Skeleton3D:upperarm.l")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0.00458163, 0.0194247, -0.973087, 0.229574, 0.0333333, 1, 0.121038, -0.027211, -0.951531, 0.281421, 0.0666667, 1, 0.305533, -0.102246, -0.890251, 0.321945, 0.1, 1, 0.471242, -0.171031, -0.803465, 0.321128, 0.133333, 1, 0.584442, -0.21923, -0.725873, 0.288918, 0.166667, 1, 0.655278, -0.250237, -0.664127, 0.258702, 0.2, 1, 0.696244, -0.268297, -0.620995, 0.240055, 0.233333, 1, 0.721021, -0.279194, -0.591527, 0.228638, 0.266667, 1, 0.733573, -0.284678, -0.575782, 0.222045, 0.3, 1, 0.733939, -0.284816, -0.576434, 0.218945, 0.333333, 1, 0.718261, -0.277996, -0.598988, 0.219164, 0.366667, 1, 0.67122, -0.257671, -0.657342, 0.225769, 0.4, 1, 0.598627, -0.226633, -0.731733, 0.234202, 0.433333, 1, 0.501236, -0.185456, -0.809937, 0.241598, 0.5, 1, 0.259864, -0.0849936, -0.930264, 0.244656, 0.533333, 1, 0.152987, -0.0410718, -0.957651, 0.240444, 0.566667, 1, 0.0724435, -0.00816983, -0.969199, 0.235241, 0.6, 1, 0.0238425, 0.0116043, -0.972522, 0.231295, 0.625, 1, 0.00458163, 0.0194247, -0.973087, 0.229574)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = true
+tracks/1/enabled = true
+tracks/1/path = NodePath("Armature/Skeleton3D:lowerarm.l")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 1.3691e-07, 3.25222e-07, -0.0487349, 0.998812, 0.0333333, 1, 0.00975636, 0.0159303, -0.0485785, 0.998645, 0.0666667, 1, 0.0317888, 0.0519846, -0.0481706, 0.996979, 0.1, 1, 0.063646, 0.104242, -0.0474378, 0.991379, 0.133333, 1, 0.102624, 0.168366, -0.046304, 0.979274, 0.166667, 1, 0.14577, 0.239613, -0.0447322, 0.95882, 0.2, 1, 0.189054, 0.311658, -0.0428191, 0.930212, 0.233333, 1, 0.228494, 0.377964, -0.0407585, 0.896255, 0.266667, 1, 0.262444, 0.435937, -0.0387335, 0.85999, 0.3, 1, 0.289745, 0.483684, -0.0379495, 0.825019, 0.333333, 1, 0.309662, 0.519902, -0.0406113, 0.795086, 0.366667, 1, 0.317185, 0.534143, -0.0442025, 0.782388, 0.4, 1, 0.307432, 0.518098, -0.0457028, 0.796851, 0.433333, 1, 0.278503, 0.469346, -0.0470016, 0.836625, 0.466667, 1, 0.230438, 0.388344, -0.0485839, 0.890914, 0.5, 1, 0.167168, 0.281719, -0.0497463, 0.943512, 0.533333, 1, 0.101667, 0.171334, -0.0500085, 0.978677, 0.566667, 1, 0.0481745, 0.081186, -0.0495837, 0.994299, 0.6, 1, 0.0141, 0.0237621, -0.0490285, 0.998415, 0.625, 1, 1.3691e-07, 3.25222e-07, -0.0487349, 0.998812)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = true
+tracks/2/enabled = true
+tracks/2/path = NodePath("Armature/Skeleton3D:upperleg.l")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, -0.00196134, -0.00127779, -0.998918, 0.0464437)
+tracks/3/type = "scale_3d"
+tracks/3/imported = true
+tracks/3/enabled = true
+tracks/3/path = NodePath("Armature/Skeleton3D:upperleg.l")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 1.00005, 1, 1)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = true
+tracks/4/enabled = true
+tracks/4/path = NodePath("Armature/Skeleton3D:foot.l")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0.60373, -0.0152296, -0.0327242, 0.796372)
+tracks/5/type = "scale_3d"
+tracks/5/imported = true
+tracks/5/enabled = true
+tracks/5/path = NodePath("Armature/Skeleton3D:foot.l")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 1.00002, 1, 1)
+tracks/6/type = "rotation_3d"
+tracks/6/imported = true
+tracks/6/enabled = true
+tracks/6/path = NodePath("Armature/Skeleton3D:upperleg.r")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, -0.00196126, 0.00127779, 0.998918, 0.0464437)
+tracks/7/type = "scale_3d"
+tracks/7/imported = true
+tracks/7/enabled = true
+tracks/7/path = NodePath("Armature/Skeleton3D:upperleg.r")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(0, 1, 1.00005, 1, 1)
+tracks/8/type = "rotation_3d"
+tracks/8/imported = true
+tracks/8/enabled = true
+tracks/8/path = NodePath("Armature/Skeleton3D:foot.r")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, 0.60373, 0.0152296, 0.0327242, 0.796372)
+tracks/9/type = "scale_3d"
+tracks/9/imported = true
+tracks/9/enabled = true
+tracks/9/path = NodePath("Armature/Skeleton3D:foot.r")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, 1, 1.00002, 1, 1)
+tracks/10/type = "position_3d"
+tracks/10/imported = true
+tracks/10/enabled = true
+tracks/10/path = NodePath("Armature/Skeleton3D:iklegtarget.l")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = PackedFloat32Array(0, 1, 0.166646, 0.0879313, -0.0640202)
+tracks/11/type = "rotation_3d"
+tracks/11/imported = true
+tracks/11/enabled = true
+tracks/11/path = NodePath("Armature/Skeleton3D:iklegtarget.l")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = PackedFloat32Array(0, 1, -0.0253103, 0.706654, -0.706654, 0.0253103)
+tracks/12/type = "position_3d"
+tracks/12/imported = true
+tracks/12/enabled = true
+tracks/12/path = NodePath("Armature/Skeleton3D:iklegtarget.r")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = PackedFloat32Array(0, 1, -0.166646, 0.0879313, -0.0640202)
+tracks/13/type = "rotation_3d"
+tracks/13/imported = true
+tracks/13/enabled = true
+tracks/13/path = NodePath("Armature/Skeleton3D:iklegtarget.r")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = PackedFloat32Array(0, 1, -0.0253103, -0.706654, 0.706654, 0.0253103)
+tracks/14/type = "position_3d"
+tracks/14/imported = true
+tracks/14/enabled = true
+tracks/14/path = NodePath("Armature/Skeleton3D:body")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = PackedFloat32Array(0, 1, 0, 1.01581, 0)
+tracks/15/type = "rotation_3d"
+tracks/15/imported = true
+tracks/15/enabled = true
+tracks/15/path = NodePath("Armature/Skeleton3D:body")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = PackedFloat32Array(0, 1, -0.0199579, 0, 0, 0.999801)
+tracks/16/type = "rotation_3d"
+tracks/16/imported = true
+tracks/16/enabled = true
+tracks/16/path = NodePath("Armature/Skeleton3D:wrist.l")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = PackedFloat32Array(0, 1, 2.74636e-09, 3.4177e-07, -0.0113636, 0.999935)
+tracks/17/type = "rotation_3d"
+tracks/17/imported = true
+tracks/17/enabled = true
+tracks/17/path = NodePath("Armature/Skeleton3D:wrist.r")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = PackedFloat32Array(0, 1, 2.74636e-09, -3.4177e-07, 0.0113636, 0.999935)
+tracks/18/type = "rotation_3d"
+tracks/18/imported = true
+tracks/18/enabled = true
+tracks/18/path = NodePath("Armature/Skeleton3D:finger1.l")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = PackedFloat32Array(0, 1, -6.23108e-08, -3.76525e-08, -0.092256, 0.995735)
+tracks/19/type = "rotation_3d"
+tracks/19/imported = true
+tracks/19/enabled = true
+tracks/19/path = NodePath("Armature/Skeleton3D:finger2.l")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = PackedFloat32Array(0, 1, -1.30946e-07, -1.87803e-07, -0.10279, 0.994703)
+tracks/20/type = "rotation_3d"
+tracks/20/imported = true
+tracks/20/enabled = true
+tracks/20/path = NodePath("Armature/Skeleton3D:finger3.l")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = PackedFloat32Array(0, 1, -1.32753e-07, -7.13985e-09, -0.118952, 0.9929)
+tracks/21/type = "rotation_3d"
+tracks/21/imported = true
+tracks/21/enabled = true
+tracks/21/path = NodePath("Armature/Skeleton3D:finger1.r")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = PackedFloat32Array(0, 1, -6.23108e-08, 3.76525e-08, 0.092256, 0.995735)
+tracks/22/type = "rotation_3d"
+tracks/22/imported = true
+tracks/22/enabled = true
+tracks/22/path = NodePath("Armature/Skeleton3D:finger2.r")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = PackedFloat32Array(0, 1, -1.30946e-07, 1.87803e-07, 0.10279, 0.994703)
+tracks/23/type = "rotation_3d"
+tracks/23/imported = true
+tracks/23/enabled = true
+tracks/23/path = NodePath("Armature/Skeleton3D:finger3.r")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = PackedFloat32Array(0, 1, -1.32753e-07, 7.13985e-09, 0.118952, 0.9929)
+tracks/24/type = "rotation_3d"
+tracks/24/imported = true
+tracks/24/enabled = true
+tracks/24/path = NodePath("Armature/Skeleton3D:lowerleg.l")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = PackedFloat32Array(0, 1, -0.073022, 0.000247453, -0.0104583, 0.997275)
+tracks/25/type = "rotation_3d"
+tracks/25/imported = true
+tracks/25/enabled = true
+tracks/25/path = NodePath("Armature/Skeleton3D:lowerleg.r")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = PackedFloat32Array(0, 1, -0.073022, -0.000247453, 0.0104583, 0.997275)
+tracks/26/type = "rotation_3d"
+tracks/26/imported = true
+tracks/26/enabled = true
+tracks/26/path = NodePath("Armature/Skeleton3D:upperarm.r")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = PackedFloat32Array(0, 1, 0.00458163, -0.0194247, 0.973087, 0.229574)
+tracks/27/type = "rotation_3d"
+tracks/27/imported = true
+tracks/27/enabled = true
+tracks/27/path = NodePath("Armature/Skeleton3D:lowerarm.r")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = PackedFloat32Array(0, 1, 1.3691e-07, -3.25222e-07, 0.0487349, 0.998812)
+tracks/28/type = "rotation_3d"
+tracks/28/imported = true
+tracks/28/enabled = true
+tracks/28/path = NodePath("Armature/Skeleton3D:handtip.l")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = PackedFloat32Array(0, 1, -6.73295e-08, -3.86135e-08, -0.0441271, 0.999026)
+tracks/29/type = "rotation_3d"
+tracks/29/imported = true
+tracks/29/enabled = true
+tracks/29/path = NodePath("Armature/Skeleton3D:handtip.r")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = PackedFloat32Array(0, 1, -6.73295e-08, 3.86135e-08, 0.0441271, 0.999026)
+tracks/30/type = "rotation_3d"
+tracks/30/imported = true
+tracks/30/enabled = true
+tracks/30/path = NodePath("Armature/Skeleton3D:head")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = PackedFloat32Array(0, 1, 0.133285, 1.18146e-07, 1.58888e-08, 0.991078)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_aun0i"]
+_data = {
+"bend_wrists": ExtResource("60"),
+"close_hand": ExtResource("61"),
+"default": ExtResource("62"),
+"drop": ExtResource("63"),
+"fall": ExtResource("64"),
+"idle": ExtResource("65"),
+"ouchie_land": ExtResource("66"),
+"piton_cast": ExtResource("67"),
+"piton_cast_001": SubResource("Animation_17rwf"),
+"rappel_air": ExtResource("68"),
+"rappel_charged": ExtResource("69"),
+"rappel_idle": ExtResource("70"),
+"rappel_walk": ExtResource("71"),
+"run": ExtResource("72"),
+"walk": ExtResource("73")
+}
+
+[sub_resource type="PrismMesh" id="PrismMesh_bwap7"]
+size = Vector3(0.05, 0.05, 0.05)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_td78o"]
+material = ExtResource("77")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.2
+radial_segments = 6
+
+[sub_resource type="QuadMesh" id="QuadMesh_ribrg"]
+material = ExtResource("79")
+size = Vector2(0.2, 0.2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kf454"]
+top_radius = 0.001
+bottom_radius = 0.1
+height = 0.25
+
+[sub_resource type="Curve" id="Curve_pmfw5"]
+_data = [Vector2(0.150463, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 1.4, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_ruuir"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 1.4, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g2vvt"]
+size = Vector3(0.5, 1, 0.65)
+
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("state_machine", "interact_raycast", "piton_raycast", "piton_target", "pda", "right_hand_slot", "animation_tree", "right_arm_ik", "cam_pivot", "main_cam", "fade_to_black", "head_sound_player", "footstep_audio", "leg_collision_shape")]
+collision_layer = 4
+collision_mask = 45
+floor_block_on_wall = false
+floor_max_angle = 0.890118
+platform_on_leave = 2
+script = ExtResource("1")
+state_machine = NodePath("StateMachine")
+interact_raycast = NodePath("CameraPivot/Camera3D/InteractRayCast3D")
+piton_raycast = NodePath("CameraPivot/Camera3D/PitonRaycast")
+piton_target = NodePath("PitonTarget")
+pda = NodePath("fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster/PDA")
+right_hand_slot = NodePath("fps_low_poly_dude/RightShoulderPivot/RightHandSlot")
+animation_tree = NodePath("fps_low_poly_dude/AnimationTree")
+right_arm_ik = NodePath("fps_low_poly_dude/Armature/Skeleton3D/RightArmSkeletonIK3D")
+cam_pivot = NodePath("CameraPivot")
+main_cam = NodePath("CameraPivot/Camera3D")
+fade_to_black = NodePath("CanvasLayer/Fade")
+head_sound_player = NodePath("CameraPivot/Camera3D/HeadSoundPlayer")
+footstep_audio = NodePath("fps_low_poly_dude/FootStepAudio")
+leg_collision_shape = NodePath("CollisionShape3D")
+metadata/_edit_group_ = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Fade" type="ColorRect" parent="CanvasLayer" node_paths=PackedStringArray("player")]
+z_index = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+script = ExtResource("2")
+player = NodePath("../..")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/Fade"]
+libraries = {
+"": SubResource("AnimationLibrary_a6huj")
+}
+autoplay = "fade_from_black"
+
+[node name="Timer" type="Timer" parent="CanvasLayer/Fade"]
+wait_time = 3.0
+one_shot = true
+
+[node name="BlurPanel" type="ColorRect" parent="CanvasLayer" node_paths=PackedStringArray("player")]
+visible = false
+material = SubResource("ShaderMaterial_c12pr")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+script = ExtResource("4")
+blur_amount = 0.0
+player = NodePath("../..")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/BlurPanel"]
+libraries = {
+"": SubResource("AnimationLibrary_hrtnu")
+}
+autoplay = "ouchie_blur"
+
+[node name="ChromAbbPanel" type="ColorRect" parent="CanvasLayer"]
+z_index = -1
+material = SubResource("ShaderMaterial_c12pr")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+
+[node name="RadialBlurPanel" type="ColorRect" parent="CanvasLayer" node_paths=PackedStringArray("player")]
+visible = false
+material = SubResource("ShaderMaterial_1f1x0")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+script = ExtResource("6")
+player = NodePath("../..")
+
+[node name="UpgradeMarginContainer" type="MarginContainer" parent="CanvasLayer" node_paths=PackedStringArray("pda")]
+custom_minimum_size = Vector2(640, 40)
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 76.0
+offset_bottom = 117.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+script = ExtResource("7")
+pda = NodePath("../../fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster/PDA")
+
+[node name="UpgradeMsgLabel" type="Label" parent="CanvasLayer/UpgradeMarginContainer"]
+layout_mode = 2
+theme = ExtResource("8")
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("9")
+text = "捡起电池升级。"
+horizontal_alignment = 1
+visible_characters = 0
+visible_characters_behavior = 1
+visible_ratio = 0.0
+
+[node name="UpgMsgAnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/UpgradeMarginContainer/UpgradeMsgLabel"]
+libraries = {
+"": SubResource("AnimationLibrary_ebo7n")
+}
+
+[node name="Timer" type="Timer" parent="CanvasLayer/UpgradeMarginContainer"]
+wait_time = 1.75
+one_shot = true
+
+[node name="StunTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.500762, -0.227791)
+shape = SubResource("SphereShape3D_s81m2")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_c1wc8")
+
+[node name="CameraPivot" type="Node3D" parent="." node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.69373, -0.0455903)
+script = ExtResource("10")
+_stick_curve = SubResource("Curve_2s8dj")
+player = NodePath("..")
+noise = SubResource("FastNoiseLite_0tb6f")
+trauma_curve = SubResource("Curve_h8fcv")
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.107868, -0.196209)
+cull_mask = 5
+doppler_tracking = 1
+fov = 80.0
+
+[node name="HeadLamp" type="SpotLight3D" parent="CameraPivot/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 0.996195, 0.0871557, 0, -0.0871557, 0.996195, 0, 0.0528817, 0.00630493)
+light_color = Color(1, 0.847059, 0.74902, 1)
+light_indirect_energy = 16.0
+light_volumetric_fog_energy = 0.212
+light_projector = ExtResource("11")
+shadow_enabled = true
+spot_range = 17.0
+spot_attenuation = 0.615572
+spot_angle_attenuation = 2.0
+script = ExtResource("12")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CameraPivot/Camera3D/HeadLamp"]
+libraries = {
+"": SubResource("AnimationLibrary_sf58k")
+}
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="CameraPivot/Camera3D/HeadLamp"]
+stream = ExtResource("13")
+volume_db = 1.0
+bus = &"Sounds"
+
+[node name="InteractRayCast3D" type="RayCast3D" parent="CameraPivot/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+target_position = Vector3(0, -2.5, 0)
+collision_mask = 2
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="PitonRaycast" type="RayCast3D" parent="CameraPivot/Camera3D"]
+target_position = Vector3(0, 0, -2.75)
+debug_shape_custom_color = Color(0, 1, 0, 1)
+
+[node name="HeadSoundPlayer" type="AudioStreamPlayer3D" parent="CameraPivot/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 0.996195, 0.0871557, 0, -0.0871557, 0.996195, 0, 0.0528817, 0.00630493)
+max_polyphony = 3
+bus = &"Sounds"
+script = ExtResource("14")
+on_sounds = [ExtResource("15"), ExtResource("16"), ExtResource("17")]
+off_sounds = [ExtResource("18"), ExtResource("19")]
+grunt_sounds = [ExtResource("20"), ExtResource("21"), ExtResource("22"), ExtResource("23")]
+jump_grunt_sounds = [ExtResource("24"), ExtResource("25"), ExtResource("26"), ExtResource("27"), ExtResource("28"), ExtResource("29")]
+holster_pda_sound = ExtResource("30")
+unholster_pda_sound = ExtResource("31")
+
+[node name="BodyDirectionTarget" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 1.26212, -1.44312)
+visible = false
+
+[node name="OmniLight3D" type="OmniLight3D" parent="BodyDirectionTarget"]
+light_color = Color(1, 0, 1, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BodyDirectionTarget"]
+mesh = SubResource("BoxMesh_4v6xu")
+
+[node name="fps_low_poly_dude" parent="." node_paths=PackedStringArray("target_node", "player") instance=ExtResource("32")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
+script = ExtResource("33")
+target_node = NodePath("../BodyDirectionTarget")
+player = NodePath("..")
+
+[node name="Skeleton3D" parent="fps_low_poly_dude/Armature" index="0"]
+bones/0/position = Vector3(0, 1.01581, 0)
+bones/0/rotation = Quaternion(-0.0259532, 0, 0, 0.999663)
+bones/2/rotation = Quaternion(-0.00953023, -0.0305051, 0.985905, -0.164223)
+bones/3/rotation = Quaternion(0.00338854, -0.0022088, -0.0487345, 0.998804)
+bones/5/rotation = Quaternion(-6.23108e-08, -3.76526e-08, -0.092256, 0.995735)
+bones/6/rotation = Quaternion(-1.30946e-07, -1.87803e-07, -0.10279, 0.994703)
+bones/7/rotation = Quaternion(-1.32753e-07, -7.13985e-09, -0.118952, 0.9929)
+bones/9/rotation = Quaternion(0.093179, 0.00149352, 0.994124, -0.0550638)
+bones/10/rotation = Quaternion(-0.0791957, 0.000247339, -0.0113426, 0.996795)
+bones/11/rotation = Quaternion(0.597418, 0.0623572, -0.0829126, 0.795191)
+bones/12/rotation = Quaternion(-0.0807082, 0.00327892, 0.995251, 0.0543305)
+bones/13/rotation = Quaternion(-0.0807944, -0.00024729, 0.0115716, 0.996664)
+bones/14/rotation = Quaternion(0.59777, -0.05193, 0.0760421, 0.796362)
+bones/15/rotation = Quaternion(0.00456713, -0.0183835, 0.985058, 0.171179)
+bones/16/rotation = Quaternion(0.0017622, 0.000920581, 0.0487348, 0.99881)
+bones/16/scale = Vector3(1, 1, 1)
+bones/18/scale = Vector3(1, 1, 1)
+bones/19/scale = Vector3(1, 1, 1)
+bones/20/rotation = Quaternion(-1.32753e-07, 7.13985e-09, 0.118952, 0.9929)
+bones/22/position = Vector3(0.166646, 0.0883796, -0.0649713)
+bones/22/rotation = Quaternion(0.0252274, -0.708961, 0.704339, -0.025393)
+bones/23/position = Vector3(-0.166646, 0.0890135, -0.0627423)
+bones/23/rotation = Quaternion(-0.0252182, -0.709217, 0.704081, 0.0254021)
+
+[node name="RightArmSkeletonIK3D" parent="fps_low_poly_dude/Armature/Skeleton3D" index="1"]
+target_node = NodePath("../../../RightShoulderPivot/RightHandSlot")
+
+[node name="LeftWrist" parent="fps_low_poly_dude/Armature/Skeleton3D" index="5"]
+transform = Transform3D(-0.977991, 0.208547, -0.00641299, -0.208527, -0.97801, -0.00367505, -0.00703839, -0.00225687, 0.999973, 0.361728, 0.971107, -0.0397748)
+
+[node name="HipsBoneAttach" type="BoneAttachment3D" parent="fps_low_poly_dude/Armature/Skeleton3D" index="6"]
+transform = Transform3D(1, 0, 0, 0, 0.998653, 0.0518889, 0, -0.0518889, 0.998653, 0, 1.01581, 0)
+bone_name = "body"
+bone_idx = 0
+
+[node name="battery" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach" instance=ExtResource("34")]
+transform = Transform3D(-0.645257, 0, 5.64102e-08, 2.25121e-09, 0.644743, 0.0257508, -5.63652e-08, 0.0257508, -0.644743, 0, -0.023, -0.178)
+
+[node name="BatteryAudioStreamPlayer" type="AudioStreamPlayer3D" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/battery" node_paths=PackedStringArray("pda", "battery_charger")]
+stream = ExtResource("35")
+unit_size = 0.5
+max_db = 1.0
+max_polyphony = 12
+panning_strength = 3.0
+bus = &"Sounds"
+script = ExtResource("36")
+pda = NodePath("../../PDAHolster/PDA")
+battery_charger = NodePath("../../BatteryHolster/BatteryCharger/SubViewport/CRT/BatteryMiniGame")
+dead_sound = ExtResource("35")
+charge_sound = ExtResource("37")
+
+[node name="PDAHolster" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach" node_paths=PackedStringArray("item", "hand") instance=ExtResource("38")]
+transform = Transform3D(-1, 0, -8.74228e-08, 1.26271e-09, 0.999898, -0.0144437, 8.74137e-08, -0.0144437, -0.999897, 0.191396, -0.00307465, 0.0405011)
+item = NodePath("PDA")
+hand = NodePath("../../WristRightAttach/AimMarker")
+
+[node name="CollisionShape3D" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster/Interactable" index="0"]
+transform = Transform3D(1, -7.10543e-15, 8.52651e-14, -1.77636e-15, 0.999999, -1.11759e-08, 9.9476e-14, -2.98023e-08, 0.999999, -0.0703369, -0.00211322, -0.156789)
+shape = SubResource("BoxShape3D_5i1ml")
+
+[node name="InteractGUI" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster" index="1"]
+modulate = Color(0.564706, 0.541176, 0.0588235, 1)
+
+[node name="HolsterMesh" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster" instance=ExtResource("39")]
+transform = Transform3D(-1.82021e-08, 0.0217638, 0.4369, -0.0241711, 0.436234, -0.0217305, -0.436774, -0.0241412, 0.00120255, 0.00425136, -0.0557108, -0.0423381)
+
+[node name="PDA" type="Node3D" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster" node_paths=PackedStringArray("player", "piton_area", "battery_meter", "battery_meter_max", "warning_light_anim", "rappel_asset_container", "disconn_asset_container", "rope_length_label", "speed_label", "lil_guy", "warning_sprite", "tex_prog_bar", "head_lamp", "head_lamp_anim", "head_sound_player", "charger", "flare_gun_holster", "flare_gun", "button_audio", "piton_icons", "camera", "pick_up_audio_player", "tether", "tether_hum_player", "strained_tether_hum_player")]
+transform = Transform3D(-3.53651e-08, 0.0497523, 0.998761, -0.0552556, 0.997236, -0.0496762, -0.998473, -0.0551871, 0.00274904, 0.0378452, -0.00278068, -0.0449663)
+script = ExtResource("40")
+player = NodePath("../../../../../..")
+piton_area = NodePath("../../../../../../PitonReconnArea3D")
+battery_meter = NodePath("../../BatteryHolster/BatteryCharger/SubViewport/CRT/TextureProgressBar")
+battery_meter_max = NodePath("../../BatteryHolster/BatteryCharger/SubViewport/CRT/TextureProgressBarMax")
+lamp_light = ExtResource("41")
+piton_light = ExtResource("42")
+warning_light_anim = NodePath("WarningLight/WarningAnimationPlayer")
+rappel_asset_container = NodePath("SubViewport/BaseCanvasLayer/RappelAssetContainer")
+disconn_asset_container = NodePath("SubViewport/BaseCanvasLayer/DisconnectAssetContainer")
+rope_length_label = NodePath("SubViewport/BaseCanvasLayer/DisconnectAssetContainer/RopeLengthLabel")
+speed_label = NodePath("SubViewport/BaseCanvasLayer/RappelAssetContainer/DescentSpeedLabel")
+lil_guy = NodePath("SubViewport/BaseCanvasLayer/RappelAssetContainer/LilGuyIcon")
+warning_sprite = NodePath("SubViewport/BaseCanvasLayer/RappelAssetContainer/Warning")
+tex_prog_bar = NodePath("SubViewport/BaseCanvasLayer/RappelAssetContainer/TetherTextureProgressBar")
+head_lamp = NodePath("../../../../../../CameraPivot/Camera3D/HeadLamp")
+head_lamp_anim = NodePath("../../../../../../CameraPivot/Camera3D/HeadLamp/AnimationPlayer")
+head_sound_player = NodePath("../../../../../../CameraPivot/Camera3D/HeadSoundPlayer")
+charger = NodePath("../../BatteryHolster/BatteryCharger/SubViewport/CRT/BatteryMiniGame")
+flare_gun_holster = NodePath("../../FlareGunHolster")
+flare_gun = NodePath("../../FlareGunHolster/FlareGun")
+button_audio = NodePath("ButtonAudioStreamPlayer3D")
+piton_icons = [NodePath("SubViewport/BaseCanvasLayer/DisconnectAssetContainer/RadarO/Sprite2D"), NodePath("SubViewport/BaseCanvasLayer/DisconnectAssetContainer/RadarO/Sprite2D2"), NodePath("SubViewport/BaseCanvasLayer/DisconnectAssetContainer/RadarO/Sprite2D3"), NodePath("SubViewport/BaseCanvasLayer/DisconnectAssetContainer/RadarO/Sprite2D4"), NodePath("SubViewport/BaseCanvasLayer/DisconnectAssetContainer/RadarO/Sprite2D5"), NodePath("SubViewport/BaseCanvasLayer/DisconnectAssetContainer/RadarO/Sprite2D6"), NodePath("SubViewport/BaseCanvasLayer/DisconnectAssetContainer/RadarO/Sprite2D7"), NodePath("SubViewport/BaseCanvasLayer/DisconnectAssetContainer/RadarO/Sprite2D8")]
+camera = NodePath("../../../../../../CameraPivot/Camera3D")
+pick_up_audio_player = NodePath("../../../../../../PickUpAudioStreamPlayer")
+piton_reconn_sphere = ExtResource("43")
+tether = NodePath("../../../../../../TetherLine")
+tether_hum_player = NodePath("../../../LeftWrist/tether_handle/TetherHumAudioPlayer")
+strained_tether_hum_player = NodePath("../../../LeftWrist/tether_handle/StrainedTetherAudioPlayer")
+
+[node name="ScreenMesh" type="MeshInstance3D" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster/PDA"]
+transform = Transform3D(0.146298, 7.45058e-09, 5.55112e-17, -3.16172e-18, 0.146298, -8.99281e-15, 0, 8.88178e-15, 0.146298, 0.010033, 0.14223, -0.0369583)
+mesh = SubResource("QuadMesh_6p26t")
+
+[node name="SubViewport" type="SubViewport" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster/PDA"]
+render_target_update_mode = 4
+
+[node name="BaseCanvasLayer" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster/PDA/SubViewport" instance=ExtResource("44")]
+
+[node name="SpotLight3D" type="SpotLight3D" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster/PDA"]
+transform = Transform3D(1, -5.96046e-08, 7.10543e-15, -5.96046e-08, -1, 8.74228e-08, 0, -8.74228e-08, -1, 2.38419e-07, 0.166885, -0.0273327)
+light_color = Color(0.462745, 1, 0.423529, 1)
+light_volumetric_fog_energy = 0.3
+light_size = 0.25
+light_specular = 0.0
+spot_range = 0.6
+spot_angle = 60.92
+
+[node name="PdaMesh" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster/PDA" instance=ExtResource("45")]
+transform = Transform3D(0.673378, -2.98023e-08, 0, -3.63818e-18, 0.673378, 0, 1.11022e-16, -2.22045e-16, 0.673378, 0.0095526, -0.0622162, -0.0315148)
+
+[node name="ButtonAudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster/PDA"]
+stream = ExtResource("46")
+unit_size = 0.2
+max_db = 1.0
+panning_strength = 1.5
+bus = &"Sounds"
+
+[node name="TetherAlarm" type="AudioStreamPlayer3D" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster/PDA"]
+transform = Transform3D(0.999998, 1.46218e-07, -1.52213e-08, -4.65661e-10, 0.999997, 1.81797e-07, -8.73115e-11, 2.98076e-09, 1, 0, 0.343691, -0.280226)
+stream = ExtResource("47")
+volume_db = -14.118
+panning_strength = 2.0
+bus = &"Sounds"
+
+[node name="WarningLight" type="MeshInstance3D" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster/PDA"]
+transform = Transform3D(0.0999998, 0.000230618, -2.07878e-05, -0.000219636, 0.105, 2.43182e-08, 1.0941e-05, 1.28558e-08, 0.19, 0.0645329, 0.24217, -0.0400741)
+mesh = SubResource("BoxMesh_rola3")
+
+[node name="WarningAnimationPlayer" type="AnimationPlayer" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster/PDA/WarningLight"]
+libraries = {
+"": SubResource("AnimationLibrary_jv23n")
+}
+
+[node name="PDAHolsterCnxn" type="Node3D" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster"]
+transform = Transform3D(-7.25719e-08, 0.0497523, 0.998762, -0.0552555, 0.997236, -0.0496763, -0.998472, -0.0551871, 0.00274902, -0.0524192, -0.0298429, -0.0328292)
+
+[node name="BatteryHolster" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach" node_paths=PackedStringArray("item", "hand") instance=ExtResource("38")]
+transform = Transform3D(-1, 3.50844e-09, -8.73524e-08, 0, 0.999196, 0.0401318, 8.74228e-08, 0.0401319, -0.999195, 0.00248171, 0.139048, 0.214666)
+item = NodePath("BatteryCharger")
+hand = NodePath("../../WristRightAttach/AimMarker")
+
+[node name="InteractGUI" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster" index="1"]
+modulate = Color(0.521569, 0.564706, 0.733333, 1)
+
+[node name="BatteryCharger" type="Node3D" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster" node_paths=PackedStringArray("mini_game", "button_audio_stream_player")]
+script = ExtResource("49")
+mini_game = NodePath("SubViewport/CRT/BatteryMiniGame")
+button_audio_stream_player = NodePath("ButtonAudioStreamPlayer3D")
+metadata/_edit_group_ = true
+
+[node name="ScreenMesh" type="MeshInstance3D" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster/BatteryCharger"]
+transform = Transform3D(0.150615, -7.45058e-09, 5.67161e-09, 7.45422e-09, 0.150615, -2.31414e-11, 0, 3.3771e-11, 0.150615, 0.000107825, 0.203002, -0.00674957)
+mesh = SubResource("QuadMesh_htm8f")
+skeleton = NodePath("../../../../../../..")
+
+[node name="SubViewport" type="SubViewport" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster/BatteryCharger"]
+handle_input_locally = false
+render_target_update_mode = 4
+
+[node name="CRT" type="ColorRect" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster/BatteryCharger/SubViewport"]
+material = SubResource("ShaderMaterial_q84vj")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster/BatteryCharger/SubViewport/CRT"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 19.0
+offset_top = -60.895
+offset_right = -20.0
+offset_bottom = -16.8947
+grow_horizontal = 2
+grow_vertical = 0
+value = 70.0
+nine_patch_stretch = true
+texture_under = ExtResource("51")
+texture_progress = ExtResource("52")
+tint_under = Color(0.258824, 0.258824, 0.258824, 1)
+tint_progress = Color(0.517647, 1, 0, 1)
+
+[node name="TextureProgressBarMax" type="TextureProgressBar" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster/BatteryCharger/SubViewport/CRT"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 19.0
+offset_top = -60.895
+offset_right = -20.0
+offset_bottom = -16.8947
+grow_horizontal = 2
+grow_vertical = 0
+value = 10.0
+fill_mode = 1
+nine_patch_stretch = true
+texture_progress = ExtResource("52")
+tint_under = Color(0, 0, 0, 0.768627)
+tint_over = Color(0, 0, 0, 0.768627)
+tint_progress = Color(0, 0, 0, 0.960784)
+
+[node name="BatteryMiniGame" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster/BatteryCharger/SubViewport/CRT" instance=ExtResource("53")]
+show_behind_parent = true
+z_index = -1
+
+[node name="SpotLight3D" type="SpotLight3D" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster/BatteryCharger"]
+transform = Transform3D(1, 1.81929e-15, 5.24928e-08, -5.42913e-16, -1, 1.15001e-07, 6.39361e-08, -9.90957e-08, -1, 0.004, 0.199, 0.013)
+light_color = Color(1, 0.592157, 0, 1)
+light_volumetric_fog_energy = 0.3
+light_size = 0.25
+light_specular = 0.0
+spot_range = 0.6
+spot_attenuation = 0.574349
+spot_angle = 60.92
+spot_angle_attenuation = 2.2974
+
+[node name="pda" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster/BatteryCharger" instance=ExtResource("45")]
+transform = Transform3D(0.673, 0, 0, 0, 0.673, 0, 0, 0, 0.673, 0, 0, 0)
+
+[node name="PdaMesh" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster/BatteryCharger/pda" index="0"]
+surface_material_override/0 = ExtResource("54")
+
+[node name="ButtonAudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster/BatteryCharger"]
+stream = ExtResource("46")
+unit_size = 0.2
+max_db = 1.0
+panning_strength = 1.5
+bus = &"Sounds"
+
+[node name="LightLabel" type="MeshInstance3D" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster/BatteryCharger"]
+transform = Transform3D(0.4, 8.92404e-05, -3.90082e-12, 0, -1.74846e-08, -0.4, -8.92404e-05, 0.4, -1.74846e-08, 0.024, 0.293, -0.006)
+mesh = SubResource("PlaneMesh_l06ii")
+
+[node name="PitonLabel" type="MeshInstance3D" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster/BatteryCharger"]
+transform = Transform3D(0.45, 0.000100395, -4.38842e-12, 0, -1.96701e-08, -0.45, -0.000100395, 0.45, -1.96701e-08, 0.064, 0.296, -0.006)
+mesh = SubResource("PlaneMesh_cf3hn")
+
+[node name="LightLight" type="MeshInstance3D" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster/BatteryCharger"]
+transform = Transform3D(0.1, -4.5667e-25, 2.40006e-14, 0, 0.105, 6.54183e-12, -1.26319e-14, -3.61522e-12, 0.19, 0.024, 0.307, -0.016)
+mesh = SubResource("BoxMesh_l6axi")
+
+[node name="PitonLight" type="MeshInstance3D" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster/BatteryCharger"]
+transform = Transform3D(0.1, -4.5667e-25, 2.40006e-14, 0, 0.105, 6.54183e-12, -1.26319e-14, -3.61522e-12, 0.19, 0.064, 0.307, -0.016)
+mesh = SubResource("BoxMesh_w6f4i")
+
+[node name="HolsterMesh" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster" instance=ExtResource("39")]
+transform = Transform3D(0.437442, 0, 0, 0, 0.437442, 0, 0, 0, 0.437442, 0.005, -0.013, 0)
+
+[node name="FlareGunHolster" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach" node_paths=PackedStringArray("item", "hand") instance=ExtResource("38")]
+transform = Transform3D(-1, 1.4359e-15, 8.74229e-08, 3.48886e-09, 0.999205, 0.0399079, -8.73532e-08, 0.0399079, -0.999205, -0.27, 0.039, 0.043)
+item = NodePath("FlareGun")
+hand = NodePath("../../WristRightAttach/AimMarker")
+
+[node name="CollisionShape3D" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/FlareGunHolster/Interactable" index="0"]
+shape = SubResource("BoxShape3D_5i1ml")
+
+[node name="InteractGUI" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/FlareGunHolster" index="1"]
+modulate = Color(1, 0, 0, 0.768627)
+
+[node name="FlareGun" type="Node3D" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/FlareGunHolster" node_paths=PackedStringArray("pda")]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0.065, 0.075)
+script = ExtResource("57")
+pda = NodePath("../../PDAHolster/PDA")
+
+[node name="FlareGunMesh" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/FlareGunHolster/FlareGun" instance=ExtResource("58")]
+transform = Transform3D(0.600156, 0, 0, 0, 0.600156, 0, 0, 0, 0.600156, 0, 0, 0)
+
+[node name="FlareGunAudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/FlareGunHolster/FlareGun"]
+stream = ExtResource("59")
+max_polyphony = 3
+bus = &"Sounds"
+
+[node name="HolsterMesh" parent="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/FlareGunHolster" instance=ExtResource("39")]
+transform = Transform3D(-2.00525e-08, 1.36765e-15, -0.437442, -1.70974e-14, 0.437443, 3.1362e-15, 0.437442, -1.77636e-15, -2.33122e-08, -0.035, -0.048, 0.019)
+
+[node name="WristRightAttach" type="BoneAttachment3D" parent="fps_low_poly_dude/Armature/Skeleton3D" index="7"]
+transform = Transform3D(-0.975033, -0.222053, 0.00196935, 0.222052, -0.974868, 0.0180284, -0.00208341, 0.0180156, 0.999835, -0.369611, 0.973502, -0.027223)
+bone_name = "wrist.r"
+bone_idx = 17
+
+[node name="AimMarker" type="Node3D" parent="fps_low_poly_dude/Armature/Skeleton3D/WristRightAttach"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, -0.05, 0.08, 0.04)
+
+[node name="AnimationTree" parent="fps_low_poly_dude" index="2"]
+libraries = {
+"": SubResource("AnimationLibrary_aun0i")
+}
+parameters/LocomotionStateMachine/blendspace_walking/blend_position = Vector2(0, 0.0068965)
+parameters/LocomotionStateMachine/blendtree_rappel_air/blend_kip/blend_amount = 0
+parameters/close_hand_l/add_amount = 0
+
+[node name="RightShoulderPivot" type="Node3D" parent="fps_low_poly_dude" node_paths=PackedStringArray("camera")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.234994, 1.53547, -0.0359379)
+script = ExtResource("74")
+camera = NodePath("../../CameraPivot/Camera3D")
+
+[node name="RightHandSlot" type="Node3D" parent="fps_low_poly_dude/RightShoulderPivot" node_paths=PackedStringArray("camera", "player", "init_pos_node")]
+transform = Transform3D(-0.965926, -1.69667e-07, 0.258819, 0.258819, -7.77678e-09, 0.965926, -1.14246e-07, 1, 8.42399e-08, -0.173006, 0.079129, 0.542737)
+script = ExtResource("75")
+camera = NodePath("../../../CameraPivot/Camera3D")
+player = NodePath("../../..")
+init_pos_node = NodePath("../Init_Pos")
+metadata/_edit_group_ = true
+
+[node name="DebugMeshInstance" type="MeshInstance3D" parent="fps_low_poly_dude/RightShoulderPivot/RightHandSlot"]
+visible = false
+layers = 3
+mesh = SubResource("PrismMesh_bwap7")
+
+[node name="Init_Pos" type="Node3D" parent="fps_low_poly_dude/RightShoulderPivot"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -0.165006, 0.158261, 0.0815282)
+
+[node name="PitonTarget" type="Node3D" parent="."]
+visible = false
+script = ExtResource("76")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PitonTarget"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.106, 0)
+cast_shadow = 0
+mesh = SubResource("CylinderMesh_td78o")
+
+[node name="PitonReconnArea3D" type="Area3D" parent="."]
+transform = Transform3D(0.999953, -4.52726e-10, 0.00972112, 0.000156743, 0.999871, -0.0161268, -0.00971989, 0.0161276, 0.999822, -0.000646799, 1.20974, -0.171709)
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PitonReconnArea3D"]
+shape = ExtResource("43")
+
+[node name="JumpParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.524215, -0.728631)
+emitting = false
+amount = 32
+lifetime = 0.26
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+process_material = ExtResource("78")
+draw_pass_1 = SubResource("QuadMesh_ribrg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="JumpParticles"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0)
+visible = false
+mesh = SubResource("CylinderMesh_kf454")
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("80")
+initial_state = NodePath("Walking")
+
+[node name="Walking" type="Node" parent="StateMachine" node_paths=PackedStringArray("_body", "_cam_pivot", "tether", "strained_audio_player", "tether_hum_player", "floor_mat_ray", "slip_audio_player", "slip_loop_audio_player")]
+script = ExtResource("81")
+_turn_curve = SubResource("Curve_pmfw5")
+_body = NodePath("../../fps_low_poly_dude")
+_cam_pivot = NodePath("../../CameraPivot")
+tether = NodePath("../../TetherLine")
+strained_audio_player = NodePath("../../fps_low_poly_dude/Armature/Skeleton3D/LeftWrist/tether_handle/StrainedTetherAudioPlayer")
+tether_hum_player = NodePath("../../fps_low_poly_dude/Armature/Skeleton3D/LeftWrist/tether_handle/TetherHumAudioPlayer")
+floor_mat_ray = NodePath("../../WetCheckRayCast3D")
+slip_sounds = [ExtResource("82"), ExtResource("83"), ExtResource("84")]
+slip_audio_player = NodePath("../../SlipAudioStreamPlayer3D")
+slip_loop_audio_player = NodePath("../../SlipLoopAudioStreamPlayer3D")
+
+[node name="Rappelling" type="Node" parent="StateMachine" node_paths=PackedStringArray("rappel_stop_stream_player", "jump_particles", "_body", "_rotate_around_node")]
+script = ExtResource("85")
+rappel_stop_stream_player = NodePath("../../fps_low_poly_dude/Armature/Skeleton3D/LeftWrist/tether_handle/SuddenStopAudioPlayer")
+jump_particles = NodePath("../../JumpParticles")
+_body = NodePath("../../fps_low_poly_dude")
+_rotate_around_node = NodePath("../../CollisionShape3D")
+
+[node name="Falling" type="Node" parent="StateMachine" node_paths=PackedStringArray("_body", "cam", "actual_cam")]
+script = ExtResource("86")
+_body = NodePath("../../fps_low_poly_dude")
+cam = NodePath("../../CameraPivot")
+actual_cam = NodePath("../../CameraPivot/Camera3D")
+
+[node name="Timer" type="Timer" parent="StateMachine/Falling"]
+wait_time = 5.0
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("87")
+
+[node name="TetherLine" parent="." node_paths=PackedStringArray("player", "pda_node", "belt_node") instance=ExtResource("88")]
+player = NodePath("..")
+pda_node = NodePath("../fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster")
+belt_node = NodePath("../fps_low_poly_dude/Armature/Skeleton3D/LeftWrist/tether_handle/handle_bottom")
+
+[node name="SlipAudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+bus = &"Sounds"
+
+[node name="SlipLoopAudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." node_paths=PackedStringArray("player")]
+stream = ExtResource("89")
+unit_size = 15.6
+bus = &"Sounds"
+script = ExtResource("90")
+player = NodePath("..")
+curve = SubResource("Curve_ruuir")
+
+[node name="PickUpAudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("91")
+bus = &"Sounds"
+
+[node name="WetCheckRayCast3D" type="ShapeCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.375109, 0)
+shape = SubResource("BoxShape3D_g2vvt")
+target_position = Vector3(0, -0.6, 0)
+collision_mask = 9
+
+[node name="WindAudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("92")
+volume_db = -80.0
+bus = &"Sounds"
+
+[connection signal="stun_finished" from="." to="StateMachine/Walking" method="_exit_stun_anim"]
+[connection signal="stun_started" from="." to="StateMachine/Walking" method="_enter_stun_anim"]
+[connection signal="animation_finished" from="CanvasLayer/Fade/AnimationPlayer" to="CanvasLayer/Fade" method="_on_animation_player_animation_finished"]
+[connection signal="timeout" from="CanvasLayer/Fade/Timer" to="CanvasLayer/Fade" method="_on_timer_timeout"]
+[connection signal="timeout" from="StunTimer" to="." method="_on_stun_timer_timeout"]
+[connection signal="trauma_just_ended" from="CameraPivot" to="StateMachine/Walking" method="_on_trauma_just_ended"]
+[connection signal="piton_cast" from="fps_low_poly_dude/AnimationTree" to="StateMachine/Walking" method="_cast_piton"]
+
+[editable path="fps_low_poly_dude"]
+[editable path="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster"]
+[editable path="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster/PDA/SubViewport/BaseCanvasLayer"]
+[editable path="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/PDAHolster/PDA/PdaMesh"]
+[editable path="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster"]
+[editable path="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/BatteryHolster/BatteryCharger/pda"]
+[editable path="fps_low_poly_dude/Armature/Skeleton3D/HipsBoneAttach/FlareGunHolster"]

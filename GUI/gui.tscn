@@ -1,0 +1,148 @@
+[gd_scene load_steps=6 format=3 uid="uid://b1tqgm4ib7vpg"]
+
+[ext_resource type="Theme" uid="uid://7tddkouifmax" path="res://GUI/main_theme.tres" id="1"]
+[ext_resource type="Script" path="res://GUI/gui.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://dqx7b6h5th85c" path="res://sprites/hi res logo.png" id="3"]
+[ext_resource type="PackedScene" uid="uid://o1jshxhyvybs" path="res://GUI/settings_panel.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://dsmvvf0wy32jx" path="res://GUI/gui_sounds.tscn" id="5"]
+
+[node name="GUI" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+
+[node name="LogoTextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -174.0
+offset_top = -85.0
+offset_right = 2386.0
+offset_bottom = 1355.0
+grow_horizontal = 2
+scale = Vector2(0.145, 0.145)
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("3")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="MainVBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 2
+
+[node name="ContinueGameButton" type="Button" parent="MarginContainer/MainVBoxContainer"]
+custom_minimum_size = Vector2(124.09, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "加载游戏"
+alignment = 0
+
+[node name="NewGameButton" type="Button" parent="MarginContainer/MainVBoxContainer"]
+custom_minimum_size = Vector2(124.09, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "新游戏"
+alignment = 0
+
+[node name="SettingsButton" type="Button" parent="MarginContainer/MainVBoxContainer"]
+custom_minimum_size = Vector2(124.09, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "设置"
+alignment = 0
+
+[node name="QuitButton" type="Button" parent="MarginContainer/MainVBoxContainer"]
+custom_minimum_size = Vector2(124.09, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_hover_color = Color(0.572549, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.572549, 0, 0, 1)
+text = "退出到**桌面**"
+alignment = 0
+
+[node name="SettingsPanel" parent="MarginContainer" instance=ExtResource("4")]
+visible = false
+layout_mode = 2
+
+[node name="NewGameConfirmationPanel" type="Control" parent="MarginContainer"]
+visible = false
+custom_minimum_size = Vector2(616, 336)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/NewGameConfirmationPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 95
+theme_override_constants/margin_top = 95
+theme_override_constants/margin_right = 95
+theme_override_constants/margin_bottom = 95
+
+[node name="Panel" type="Panel" parent="MarginContainer/NewGameConfirmationPanel/MarginContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/NewGameConfirmationPanel/MarginContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/NewGameConfirmationPanel/MarginContainer/Panel/MarginContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/NewGameConfirmationPanel/MarginContainer/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1")
+text = "开始新游戏将清除你的存档数据。
+确定要继续吗？"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/NewGameConfirmationPanel/MarginContainer/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/NewGameConfirmationPanel/MarginContainer/Panel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 75
+alignment = 1
+
+[node name="ConfirmButton" type="Button" parent="MarginContainer/NewGameConfirmationPanel/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.733333, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.572549, 0, 0, 1)
+text = "清除并
+开始新游戏"
+
+[node name="CancelButton" type="Button" parent="MarginContainer/NewGameConfirmationPanel/MarginContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "取消"
+
+[node name="GUISounds" parent="." node_paths=PackedStringArray("top_node") instance=ExtResource("5")]
+top_node = NodePath("..")

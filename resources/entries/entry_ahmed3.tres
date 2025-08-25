@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="EntryText" load_steps=2 format=3 uid="uid://rhv4abq4jbp4"]
+
+[ext_resource type="Script" path="res://scripts/entry_text.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+slides = ["[正在从数据芯片加载用户日志]", "[用户：Ahmed]", "个人日志
+4月16日。", "昨晚我一直在想Jesse。真希望那晚我能留在他身边，确保他没事。", "让一个表现出早期消失迹象的受试者独自处理他们的问题太不谨慎了。", "不过……现在想想。到目前为止，还没有人目击过某人正在消失的过程。受试者在消失前后都被观察到过，但从未在过程中被观察到。"]

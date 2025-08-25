@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://dl4fko8vg4ym7"]
+
+[ext_resource type="PackedScene" uid="uid://bev76d8lwhrmy" path="res://scenes/button_prompts/button_prompt_plant.tscn" id="1"]
+
+[node name="ButtonPromptReconn" instance=ExtResource("1")]
+label_text = "在将左侧装置指向系绳点时以重新连接"
+
+[node name="Label" parent="HBoxContainer" index="1"]
+text = "在将左侧装置指向系绳点时以重新连接"

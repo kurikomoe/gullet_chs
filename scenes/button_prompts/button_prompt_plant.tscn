@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://bev76d8lwhrmy"]
+
+[ext_resource type="PackedScene" uid="uid://be6bm8ky14fde" path="res://scenes/button_prompts/button_prompt.tscn" id="1"]
+[ext_resource type="Texture2D" uid="uid://c0v2fllr6anph" path="res://sprites/button_icons/xbox_rt.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://baeuk8wxvuevh" path="res://sprites/kbm_icons/mouse_left.png" id="3"]
+
+[node name="ButtonPromptPlant" instance=ExtResource("1")]
+custom_minimum_size = Vector2(0, 79.525)
+label_text = "在未持有装置时
+以植入一个系绳点"
+controller_icon = ExtResource("2")
+kbm_icon = ExtResource("3")
+
+[node name="ControllerTextureRect" parent="HBoxContainer/Control" index="0"]
+offset_left = -21.0
+offset_top = -61.5
+offset_right = 43.0
+offset_bottom = 2.5
+
+[node name="KBMTextureRect" parent="HBoxContainer/Control" index="1"]
+offset_left = -21.0
+offset_top = -61.5
+offset_right = 43.0
+offset_bottom = 2.5
+
+[node name="Label" parent="HBoxContainer" index="1"]
+text = "在未持有装置时
+以植入一个系绳点"

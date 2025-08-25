@@ -1,0 +1,348 @@
+[gd_scene load_steps=30 format=3 uid="uid://ctgk3y1w1rrfh"]
+
+[ext_resource type="PackedScene" uid="uid://b1tqgm4ib7vpg" path="res://GUI/gui.tscn" id="1"]
+[ext_resource type="Theme" uid="uid://7tddkouifmax" path="res://GUI/main_theme.tres" id="2"]
+[ext_resource type="AudioStream" uid="uid://d1whk5a6y7b7u" path="res://audio/music/Space Tunnel .mp3" id="3"]
+[ext_resource type="Texture2D" uid="uid://d2oeaclrfcnc5" path="res://textures/2k_stars.jpg" id="4"]
+[ext_resource type="Script" path="res://GUI/gamma_adjust.gd" id="5"]
+[ext_resource type="PackedScene" uid="uid://h011pfv1i4eg" path="res://models/boat.glb" id="6"]
+[ext_resource type="PackedScene" uid="uid://2eg5o33j4i67" path="res://models/pda.glb" id="7"]
+[ext_resource type="PackedScene" uid="uid://opttm8wwkqf1" path="res://models/tether_handle.glb" id="8"]
+[ext_resource type="PackedScene" uid="uid://bjbbb3c06ywal" path="res://models/piton.glb" id="9"]
+[ext_resource type="PackedScene" uid="uid://0y5moqihh1x6" path="res://models/battery.glb" id="10"]
+[ext_resource type="PackedScene" uid="uid://bnnygcosnmd0w" path="res://models/pda_holster.glb" id="11"]
+[ext_resource type="Material" uid="uid://cqwe0ijoc8t7m" path="res://resources/mat_lp_water.tres" id="12"]
+[ext_resource type="AudioStream" uid="uid://btkvg8anxvqmc" path="res://audio/sounds/lapping_water.mp3" id="13"]
+[ext_resource type="PackedScene" uid="uid://dw4p5u7jlvtjl" path="res://models/big_mouth_3.glb" id="14"]
+[ext_resource type="Script" path="res://scripts/screenshot_wiper.gd" id="15"]
+
+[sub_resource type="Animation" id="Animation_bw71y"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_txiu4"]
+resource_name = "fade_from_black"
+length = 1.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.1, 1.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_t20jn"]
+resource_name = "fade_to_black"
+length = 1.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 0), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ei8ll"]
+_data = {
+"RESET": SubResource("Animation_bw71y"),
+"fade_from_black": SubResource("Animation_txiu4"),
+"fade_to_black": SubResource("Animation_t20jn")
+}
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_m2dkd"]
+sky_top_color = Color(0.270588, 0.270588, 0.360784, 1)
+sky_horizon_color = Color(0, 0, 0, 1)
+sky_curve = 2.23927
+sky_cover = ExtResource("4")
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Sky" id="Sky_kr0pl"]
+sky_material = SubResource("ProceduralSkyMaterial_m2dkd")
+
+[sub_resource type="Environment" id="Environment_by4ig"]
+background_mode = 2
+background_energy_multiplier = 0.5
+sky = SubResource("Sky_kr0pl")
+ambient_light_source = 3
+reflected_light_source = 1
+tonemap_mode = 2
+ssao_enabled = true
+ssil_enabled = true
+glow_enabled = true
+glow_intensity = 1.0
+glow_bloom = 0.3
+glow_blend_mode = 1
+fog_sun_scatter = 1.0
+fog_aerial_perspective = 0.52
+fog_height = 11000.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.02
+volumetric_fog_albedo = Color(0.909804, 0.890196, 1, 1)
+adjustment_enabled = true
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_agutv"]
+dof_blur_far_distance = 8192.0
+dof_blur_far_transition = 8192.0
+dof_blur_amount = 0.07
+
+[sub_resource type="Animation" id="Animation_y5l8e"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.175653, 0, 0.46994)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.0226369, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_spmql"]
+resource_name = "float"
+length = 8.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 4, 6, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.175653, -0.628919, 0.46994), Vector3(-0.175653, -0.452219, 0.46994), Vector3(-0.175653, -0.72631, 0.46994), Vector3(-0.175653, -0.748643, 0.46994), Vector3(-0.175653, -0.628919, 0.46994)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2, 4, 6, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.0608623, 0.00381892, 0.0627038), Vector3(0.0609818, 0, 0), Vector3(0, 0, 0), Vector3(0, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jtkap"]
+_data = {
+"RESET": SubResource("Animation_y5l8e"),
+"float": SubResource("Animation_spmql")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o62ax"]
+emission_enabled = true
+emission = Color(0, 0.521569, 0, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_7v3ho"]
+material = SubResource("StandardMaterial3D_o62ax")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_c7u6f"]
+material = ExtResource("12")
+size = Vector2(500, 500)
+subdivide_width = 250
+subdivide_depth = 250
+
+[node name="MainMenu" type="Node3D"]
+
+[node name="FadeFromBlack" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="ColorRect" type="ColorRect" parent="FadeFromBlack"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="FadeFromBlack/ColorRect"]
+libraries = {
+"": SubResource("AnimationLibrary_ei8ll")
+}
+autoplay = "fade_from_black"
+
+[node name="Menu" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="GUI" parent="Menu" instance=ExtResource("1")]
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Menu"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -192.61
+offset_top = -23.0
+offset_right = -13.6095
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("2")
+theme_override_colors/font_color = Color(0.858824, 0.858824, 0.858824, 1)
+text = "Joshua Allin 作品"
+metadata/_edit_use_anchors_ = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3")
+autoplay = true
+bus = &"Music"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_by4ig")
+camera_attributes = SubResource("CameraAttributesPractical_agutv")
+script = ExtResource("5")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.831023, 0.0399923, -0.554799, -1.49012e-08, 0.997412, 0.0718979, 0.556238, -0.0597488, 0.828872, -3.44913, 2.59135, 4.43099)
+size = 0.024
+near = 0.5
+far = 40000.0
+
+[node name="Starlight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.0244741, 0.737545, -0.674854, 0.331256, 0.630937, 0.701561, 0.943223, -0.24072, -0.228875, 0, 2569.11, 0.00840247)
+light_color = Color(0.729412, 0.898039, 1, 1)
+light_energy = 0.005
+light_volumetric_fog_energy = 16.0
+light_angular_distance = 0.6
+shadow_enabled = true
+shadow_bias = 6.0
+
+[node name="BoatSpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(0.988837, 0.118836, -0.0898844, 7.45058e-09, 0.60325, 0.797552, 0.149, -0.788649, 0.596516, -0.175653, 7.248, 4.92265)
+light_color = Color(1, 1, 0.478431, 1)
+light_energy = 0.196
+light_volumetric_fog_energy = 0.0
+spot_range = 32.798
+spot_angle = 44.09
+spot_angle_attenuation = 2.0
+
+[node name="boat2" parent="." instance=ExtResource("6")]
+transform = Transform3D(0.999744, 0, 0.022635, 0, 1, 0, -0.022635, 0, 0.999744, -0.175653, 0, 0.46994)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="boat2"]
+libraries = {
+"": SubResource("AnimationLibrary_jtkap")
+}
+autoplay = "float"
+
+[node name="pda" parent="boat2" instance=ExtResource("7")]
+transform = Transform3D(0.332869, 0.938752, -0.0891349, -0.550384, 0.270169, 0.789992, 0.765687, -0.213905, 0.606604, 0, 0.0900807, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="boat2/pda"]
+transform = Transform3D(0.227986, 0, 0, 0, 0.227986, 0, 0, 0, 0.227986, 0, 0.3, -0.00901335)
+mesh = SubResource("QuadMesh_7v3ho")
+
+[node name="pda2" parent="boat2" instance=ExtResource("7")]
+transform = Transform3D(0.619974, 0.765992, 0.169973, -0.550384, 0.270169, 0.789992, 0.559204, -0.583325, 0.589087, -0.0392928, 0.0900807, -0.229535)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="boat2/pda2"]
+transform = Transform3D(0.227986, 0, 0, 0, 0.227986, 0, 0, 0, 0.227986, 0, 0.3, -0.00901335)
+mesh = SubResource("QuadMesh_7v3ho")
+
+[node name="tether_handle" parent="boat2" instance=ExtResource("8")]
+transform = Transform3D(-0.44662, -0.894724, 3.91096e-08, 0, -4.37114e-08, -1, 0.894724, -0.44662, 1.95224e-08, -0.518135, 0.0604155, 0.3029)
+
+[node name="piton" parent="boat2" instance=ExtResource("9")]
+transform = Transform3D(0.0582784, 0.998301, 0, -0.998301, 0.0582784, 0, 0, 0, 1, 0, 0.0258133, 0.41431)
+
+[node name="piton2" parent="boat2/piton" instance=ExtResource("9")]
+transform = Transform3D(0.979199, -0.0018827, 0.202897, 0.0608394, 0.956673, -0.284739, -0.19357, 0.29116, 0.936887, -0.0990352, 0.00578144, 0.118888)
+
+[node name="piton3" parent="boat2/piton" instance=ExtResource("9")]
+transform = Transform3D(0.920362, -0.0190949, 0.390604, 0.304466, 0.66183, -0.685042, -0.245433, 0.749411, 0.614936, -0.186854, 0.0109081, 0.118888)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="boat2/piton"]
+transform = Transform3D(0.999999, 4.84288e-08, 0, 0, 1, 0, 0, 0, 1, -0.0952688, 0.556771, 0.261415)
+light_color = Color(1, 1, 0.14902, 1)
+light_energy = 0.161
+shadow_enabled = true
+omni_range = 0.5
+omni_attenuation = 0.0625003
+
+[node name="battery" parent="boat2" instance=ExtResource("10")]
+transform = Transform3D(0.941382, 0, -0.337342, 0, 1, 0, 0.337342, 0, 0.941382, 0.332206, 0.138435, -1.1845)
+
+[node name="pda_holster" parent="boat2" instance=ExtResource("11")]
+transform = Transform3D(-0.995371, -0.0943269, -0.0184088, 0, 0.191546, -0.981484, 0.0961064, -0.97694, -0.190659, -0.477286, 0, -0.1345)
+
+[node name="pda_holster2" parent="boat2" instance=ExtResource("11")]
+transform = Transform3D(-0.0646558, -0.898513, 0.43416, 0.0482686, 0.431745, 0.900704, -0.99674, 0.0791918, 0.0154551, -0.515821, 0.100619, -1.09723)
+
+[node name="LPWater" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_c7u6f")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="LPWater"]
+transform = Transform3D(1, 0, 5.96046e-08, 0, 1, 0, -5.96046e-08, 0, 1, 0, 0, 0)
+stream = ExtResource("13")
+volume_db = -10.0
+unit_size = 18.0
+autoplay = true
+max_distance = 100.0
+panning_strength = 0.2
+bus = &"Sounds"
+attenuation_filter_db = 0.0
+
+[node name="big_mouth_3" parent="." instance=ExtResource("14")]
+transform = Transform3D(366.216, -258.508, -39.4914, 196.025, 226.385, 335.893, -173.091, -290.557, 296.844, -1361.31, 1861.77, -7817.85)
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="big_mouth_3"]
+transform = Transform3D(0.862255, 0.495441, 0.105139, -0.441219, 0.836725, -0.32437, -0.248679, 0.2333, 0.940069, 0.761327, -5.00707, 4.97364)
+light_color = Color(0.741176, 0.87451, 1, 1)
+spot_range = 4096.0
+spot_attenuation = 0.517639
+spot_angle = 48.88
+
+[node name="OmniLight3D" type="OmniLight3D" parent="big_mouth_3"]
+transform = Transform3D(1, 2.35741e-07, -2.61934e-08, -2.35741e-07, 1, 2.61935e-08, 2.61935e-08, -2.61934e-08, 1, 0.024179, -0.490009, -0.732623)
+light_color = Color(1, 0, 0, 1)
+light_volumetric_fog_energy = 16.0
+omni_range = 1144.99
+omni_attenuation = 0.159321
+
+[node name="ScreenshotWiper" type="Node" parent="." node_paths=PackedStringArray("gui")]
+script = ExtResource("15")
+gui = NodePath("../Menu/GUI")
+
+[connection signal="game_started" from="Menu/GUI" to="FadeFromBlack/ColorRect/AnimationPlayer" method="play" binds= ["fade_to_black"]]

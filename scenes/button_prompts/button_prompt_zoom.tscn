@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://df5lmwfgu5qxu"]
+
+[ext_resource type="PackedScene" uid="uid://be6bm8ky14fde" path="res://scenes/button_prompts/button_prompt.tscn" id="1"]
+[ext_resource type="Texture2D" uid="uid://dvvf7rpnxf6et" path="res://sprites/button_icons/switch_stick_r_press.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://crnv60blbym82" path="res://sprites/kbm_icons/mouse_scroll.png" id="3"]
+
+[node name="ButtonPromptZoom" instance=ExtResource("1")]
+label_text = "（按住）以缩放"
+controller_icon = ExtResource("2")
+kbm_icon = ExtResource("3")
+
+[node name="Label" parent="HBoxContainer" index="1"]
+text = "（按住）以缩放"

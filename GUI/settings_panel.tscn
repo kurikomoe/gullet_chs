@@ -1,0 +1,193 @@
+[gd_scene load_steps=15 format=3 uid="uid://o1jshxhyvybs"]
+
+[ext_resource type="Theme" uid="uid://7tddkouifmax" path="res://GUI/main_theme.tres" id="1"]
+[ext_resource type="Script" path="res://GUI/settings_panel.gd" id="2"]
+[ext_resource type="Script" path="res://GUI/scroll_on_rs.gd" id="3"]
+[ext_resource type="PackedScene" uid="uid://do5rudltrly7a" path="res://GUI/sensitivity_slider_item.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://bfroed4i0smhl" path="res://GUI/invert_axis_check_box.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://bfojqf5rbgr" path="res://GUI/audio_slider_item.tscn" id="6"]
+[ext_resource type="PackedScene" uid="uid://caxgkh8eti211" path="res://GUI/fullscreen_checkbox.tscn" id="7"]
+[ext_resource type="PackedScene" uid="uid://p8qhd8efds6s" path="res://GUI/vsync_checkbox.tscn" id="8"]
+[ext_resource type="PackedScene" uid="uid://bbbdo0ybp2ti8" path="res://GUI/fps_limit_dropdown.tscn" id="9"]
+[ext_resource type="PackedScene" uid="uid://birocpucjibkt" path="res://GUI/gamma_slider_item.tscn" id="10"]
+[ext_resource type="PackedScene" uid="uid://dckpodr50a5k0" path="res://GUI/hide_hints_checkbox.tscn" id="11"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_20ms3"]
+
+[sub_resource type="InputEventAction" id="InputEventAction_jxbbd"]
+action = &"ui_cancel"
+
+[sub_resource type="Shortcut" id="Shortcut_3b47w"]
+events = [SubResource("InputEventAction_jxbbd")]
+
+[node name="SettingsPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 270)
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/Panel" node_paths=PackedStringArray("top_node", "bottom_node")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+follow_focus = true
+script = ExtResource("3")
+top_node = NodePath("MarginContainer/VBoxContainer/SensitivitySliderItem/HBoxContainer/HSlider")
+bottom_node = NodePath("MarginContainer/VBoxContainer/HideHintsCheckbox/CheckBox")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ControlsLabel" type="Label" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "控制设置"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SensitivitySliderItem" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer" instance=ExtResource("4")]
+layout_mode = 2
+
+[node name="SensitivitySliderItem2" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer" instance=ExtResource("4")]
+layout_mode = 2
+sens_type = 1
+
+[node name="InvertAxisCheckBox" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer" instance=ExtResource("5")]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_20ms3")
+
+[node name="AudioLabel" type="Label" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "音频设定"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MasterAudioSliderItem" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer" instance=ExtResource("6")]
+layout_mode = 2
+
+[node name="MusicAudioSliderItem" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer" instance=ExtResource("6")]
+layout_mode = 2
+audio_bus = 1
+
+[node name="SoundsAudioSliderItem" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer" instance=ExtResource("6")]
+layout_mode = 2
+audio_bus = 2
+
+[node name="HSeparator3" type="HSeparator" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_20ms3")
+
+[node name="VideoLabel" type="Label" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "视频设定"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator4" type="HSeparator" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_20ms3")
+
+[node name="FullscreenCheckbox" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer" instance=ExtResource("7")]
+layout_mode = 2
+
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = -470
+theme_override_styles/separator = SubResource("StyleBoxEmpty_20ms3")
+
+[node name="VSyncCheckbox" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer" instance=ExtResource("8")]
+layout_mode = 2
+
+[node name="HSeparator9" type="HSeparator" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = -3120
+theme_override_styles/separator = SubResource("StyleBoxEmpty_20ms3")
+
+[node name="FPSLimitDropdown" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer" instance=ExtResource("9")]
+layout_mode = 2
+
+[node name="HSeparator6" type="HSeparator" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 15
+theme_override_styles/separator = SubResource("StyleBoxEmpty_20ms3")
+
+[node name="GammaSlider" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer" instance=ExtResource("10")]
+layout_mode = 2
+
+[node name="HSeparator5" type="HSeparator" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_20ms3")
+
+[node name="OtherLabel" type="Label" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "其他"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HSeparator7" type="HSeparator" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/separator = SubResource("StyleBoxEmpty_20ms3")
+
+[node name="HideHintsCheckbox" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer" instance=ExtResource("11")]
+layout_mode = 2
+
+[node name="HintDisclaimer" type="Label" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "（不推荐用于首次游玩）"
+horizontal_alignment = 1
+
+[node name="HSeparator8" type="HSeparator" parent="MarginContainer/VBoxContainer/Panel/ScrollContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/separator = SubResource("StyleBoxEmpty_20ms3")
+
+[node name="ApplyButton" type="Button" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+shortcut = SubResource("Shortcut_3b47w")
+text = "应用"

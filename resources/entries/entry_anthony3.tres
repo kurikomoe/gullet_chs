@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="EntryText" load_steps=2 format=3 uid="uid://dcndibyaqggn"]
+
+[ext_resource type="Script" path="res://scripts/entry_text.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+slides = ["[正在从数据芯片加载用户日志]", "[用户：Anthony]", "看着 Jesse 就在我眼前慢慢消逝……我绝不想变成那样。", "我宁愿一直掉进这家伙的喉咙，或者摔在它的牙侧，也不愿慢慢消失，只留下衣服让别人从我床上找到。", "我要把这事弄明白，否则就拼死一试。这是我的承诺。"]

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="EntryText" load_steps=2 format=3 uid="uid://kjyu8vdotn8p"]
+
+[ext_resource type="Script" path="res://scripts/entry_text.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+slides = ["[正在从数据芯片加载用户日志]", "[用户：Chris]", "有什么意义？", "我们三个人一直在进行这些补给行动，但每进行一次，旅程就更危险，我们带回的补给却越来越少。", "我们的电池和系绳都在磨损……", "我们很饿……", "我们好不容易走到这一步，可是为了什么？", "为了在这个……东西上挣扎，直到设备报废？", "前提还是我们不会突然消失。", "如果！", "下一个会是谁！？", "...", "消失……", "...", "会痛吗……？"]

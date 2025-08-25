@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="EntryText" load_steps=2 format=3 uid="uid://bf3f4rmu2x7x5"]
+
+[ext_resource type="Script" path="res://scripts/entry_text.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+slides = ["[从损坏的数据芯片中恢复数据]", "[用户：Ahmed]", "科学日志。
+3月13日。", "-所有可能的猜想都存在解释不通的地方。", " 这令人不满意，但是目前这里一些人给出的迷信和宗教解释，和我或我的团队能想出的任何解释一样没啥道理。", "我们唯一用来判断谁会消失以及何时消失的线索，也只有非常微弱的相关性——", "[恢复数据结束]"]

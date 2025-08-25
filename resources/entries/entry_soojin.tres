@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EntryText" load_steps=2 format=3 uid="uid://rby2nothn0hj"]
+
+[ext_resource type="Script" path="res://scripts/entry_text.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+slides = ["[正在从数据芯片加载用户日志]", "[用户：수진（Soojin）]", "自动翻译中…", "[自动翻译结果]
+现在那个书呆子让我们在牙齿边缘等着，而他和 Tony 先走，鬼知道去干什么。", "[自动翻译结果]
+他们一点都不告诉我们。", "[自动翻译结果]
+那我来这儿到底是干嘛的？", "[自动翻译结果]
+我也有尽我的一份力。", "[自动翻译结果]
+Ahmed 的配给把我们都饿坏了，但我还是在出力……", "[自动翻译结果]
+……", "[自动翻译结果]
+我……"]

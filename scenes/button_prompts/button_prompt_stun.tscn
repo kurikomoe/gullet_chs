@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://cu4l5knug48i8"]
+
+[ext_resource type="PackedScene" uid="uid://be6bm8ky14fde" path="res://scenes/button_prompts/button_prompt.tscn" id="1"]
+
+[node name="ButtonPromptStun" instance=ExtResource("1")]
+custom_minimum_size = Vector2(0, 62)
+label_text = "过于突然地停下会使你短暂眩晕"
+
+[node name="Control" parent="HBoxContainer" index="0"]
+visible = false
+
+[node name="Label" parent="HBoxContainer" index="1"]
+text = "过于突然地停下会使你短暂眩晕"
